@@ -1,0 +1,900 @@
+<style>@media (min-width:992px) {html.w-mod-js:not(.w-mod-ix) [data-w-id="0fdb84c3-f78a-5050-d2d7-73c498288602"] {-webkit-transform:translate3d(0rem, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0rem, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0rem, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0rem, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);}html.w-mod-js:not(.w-mod-ix) [data-w-id="0fdb84c3-f78a-5050-d2d7-73c4982885ff"] {background-color:rgba(255,255,255,0);}html.w-mod-js:not(.w-mod-ix) [data-w-id="0fdb84c3-f78a-5050-d2d7-73c498288605"] {-webkit-transform:translate3d(0rem, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0rem, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0rem, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0rem, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);}html.w-mod-js:not(.w-mod-ix) [data-w-id="0fdb84c3-f78a-5050-d2d7-73c498288603"] {background-color:rgba(255,255,255,0);}}</style>
+<!-- End Meta Pixel Code -->
+<!-- Keep this css code to improve the font quality-->
+<style>
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -o-font-smoothing: antialiased;
+  }
+
+  .header {
+    transition: background ease-out 0.3s;
+    .brand-logo,
+    .button-text {
+      transition: color ease-out 0.2s;
+    }
+
+    &.is-blur {
+      backdrop-filter: blur(28px);
+
+      &.dark {
+        background: rgba(27, 30, 36, 0.8);
+      }
+
+      &.base {
+        background: rgba(255, 255, 255, 0.8);
+      }
+    }
+
+    &.base {
+      .brand-logo {
+        color: #333 !important;
+      }
+
+      /* buttons inside the dropdown panels sit on dark photo cards: they keep their own colors */
+      .button:not(.is-phone, .w-dropdown-list .button) .button-text {
+        color: #333 !important;
+      }
+
+      .navbar_dropdown-wrap-background {
+        background: #ecf0f8 !important;
+      }
+
+      .navbar_dropdwn-toggle:hover,
+      .navbar_link:hover,
+      .navbar6_dropdown-toggle:hover {
+        background: #ecf0f8;
+      }
+
+      .icon-square-wrapper-xxsmal:not(.is-white) {
+        background: rgba(150, 150, 150, 0.3) !important;
+
+        svg {
+          color: #333;
+        }
+      }
+
+      .w-dropdown-toggle > .button-text,
+      .navbar_link > .button-text {
+        color: #333;
+      }
+
+      .navbar_button-wrapper .header-button,
+      .burger-menu {
+        border: 1px solid rgba(150, 150, 150, 0.3) !important;
+
+        &:hover {
+          background: #1a1e25 !important;
+          border: 1px solid #1a1e25 !important;
+
+          .icon-square-wrapper-xxsmal {
+            background: #0229d4 !important;
+          }
+
+          /* "Talk to Us" label is .button-text (was .button-text-size) */
+          .button-text,
+          .button-text-size {
+            color: #fff !important;
+          }
+
+          svg {
+            color: #fff !important;
+          }
+        }
+
+        .button-text-size {
+          color: #333 !important;
+        }
+
+        .icon-square-wrapper-xxsmal {
+          background: rgba(150, 150, 150, 0.3) !important;
+        }
+
+        svg {
+          color: #333 !important;
+        }
+      }
+    }
+  }
+
+  /* PERF: backdrop blur on a fixed header repaints every scroll frame.
+     On touch/small screens use a solid-enough background instead. */
+  @media (max-width: 991px), (hover: none) {
+    .header.is-blur {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    .header.is-blur.dark {
+      background: rgba(27, 30, 36, 0.96) !important;
+    }
+    .header.is-blur.base {
+      background: rgba(255, 255, 255, 0.96) !important;
+    }
+  }
+</style>
+<!-- Finsweet Attributes — single tag, all attributes (module URLs are deduped by the browser anyway) -->
+<!-- Lenis: deferred so it no longer blocks first render. Init moved to DOMContentLoaded in the footer. -->
+<style>
+  /* lenis.css inlined (was a render-blocking stylesheet from unpkg.com) */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
+  }
+
+  .is-tab-hidden {
+    img,
+    video {
+      transform: scale(1.2) rotate(2deg);
+    }
+  }
+
+  .is-content-active {
+    img,
+    video {
+      transform: scale(1) rotate(0deg);
+    }
+  }
+
+  .benefits_tab-image,
+  .benefits_tab-video video {
+    transition: transform ease-out 0.6s !important;
+  }
+
+  .features-3cards {
+    grid-template-columns: repeat(6, 1fr) !important;
+  }
+
+  .features-3cards .features-item-vert {
+    grid-column: span 2;
+  }
+
+  .features-3cards .features-item-vert:first-child:nth-last-child(2),
+  .features-3cards .features-item-vert:first-child:nth-last-child(2) ~ .features-item-vert {
+    grid-column: span 3;
+  }
+
+  .features-3cards .features-item-vert:first-child:nth-last-child(4) ~ .features-item-vert:last-child {
+    grid-column: span 6;
+  }
+
+  .features-3cards .features-item-vert:first-child:nth-last-child(5) ~ .features-item-vert:nth-last-child(2),
+  .features-3cards .features-item-vert:first-child:nth-last-child(5) ~ .features-item-vert:nth-last-child(1) {
+    grid-column: span 3;
+  }
+
+  @media (max-width: 767px) {
+    .features-3cards {
+      grid-template-columns: 1fr !important;
+    }
+    .features-3cards .features-item-vert,
+    .features-3cards .features-item-vert:first-child:nth-last-child(2),
+    .features-3cards .features-item-vert:first-child:nth-last-child(2) ~ .features-item-vert,
+    .features-3cards .features-item-vert:first-child:nth-last-child(4) ~ .features-item-vert:last-child,
+    .features-3cards .features-item-vert:first-child:nth-last-child(5) ~ .features-item-vert:nth-last-child(2),
+    .features-3cards .features-item-vert:first-child:nth-last-child(5) ~ .features-item-vert:nth-last-child(1) {
+      grid-column: span 1 !important;
+    }
+  }
+</style><div class="page-wrapper"><div class="global-styles"><div class="style-overrides w-embed"><style>
+  /* Ensure all elements inherit the color from its parent */
+  a,
+  .w-input,
+  .w-select,
+  .w-tab-link,
+  .w-nav-link,
+  .w-nav-brand,
+  .w-dropdown-btn,
+  .w-dropdown-toggle,
+  .w-slider-arrow-left,
+  .w-slider-arrow-right,
+  .w-dropdown-link {
+    color: inherit;
+    text-decoration: inherit;
+    font-size: inherit;
+  }
+
+  /* Focus state style for keyboard navigation for the focusable elements */
+  *[tabindex]:focus-visible,
+  input[type='file']:focus-visible {
+    outline: 0.125rem solid #4d65ff;
+    outline-offset: 0.125rem;
+  }
+
+  /* Get rid of top margin on first element in any rich text element */
+  .w-richtext > :not(div):first-child,
+  .w-richtext > div:first-child > :first-child {
+    margin-top: 0 !important;
+  }
+
+  /* Get rid of bottom margin on last element in any rich text element */
+  .w-richtext > :last-child,
+  .w-richtext ol li:last-child,
+  .w-richtext ul li:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  /* Prevent all click and hover interaction with an element */
+  .pointer-events-off {
+    pointer-events: none;
+  }
+
+  /* Enables all click and hover interaction with an element */
+  .pointer-events-on {
+    pointer-events: auto;
+  }
+
+  /* Create a class of .div-square which maintains a 1:1 dimension of a div */
+  .div-square::after {
+    content: '';
+    display: block;
+    padding-bottom: 100%;
+  }
+
+  /* Make sure containers never lose their center alignment */
+  .container-medium,
+  .container-small,
+  .container-large {
+    margin-right: auto !important;
+    margin-left: auto !important;
+  }
+
+  /* Apply "..." after 3 lines of text */
+  .text-style-3lines {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+  }
+
+  /* Apply "..." after 2 lines of text */
+  .text-style-2lines {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  /* Adds inline flex display */
+  .display-inlineflex {
+    display: inline-flex;
+  }
+
+  /* These classes are never overwritten */
+  .hide {
+    display: none !important;
+  }
+
+  /* Remove default Webflow chevron from form select */
+  select {
+    -webkit-appearance: none;
+  }
+
+  @media screen and (max-width: 991px) {
+    .hide,
+    .hide-tablet {
+      display: none !important;
+    }
+  }
+  @media screen and (max-width: 767px) {
+    .hide-mobile-landscape {
+      display: none !important;
+    }
+  }
+  @media screen and (max-width: 479px) {
+    .hide-mobile {
+      display: none !important;
+    }
+  }
+
+  .margin-0 {
+    margin: 0rem !important;
+  }
+
+  .padding-0 {
+    padding: 0rem !important;
+  }
+
+  .spacing-clean {
+    padding: 0rem !important;
+    margin: 0rem !important;
+  }
+
+  .margin-top {
+    margin-right: 0rem !important;
+    margin-bottom: 0rem !important;
+    margin-left: 0rem !important;
+  }
+
+  .padding-top {
+    padding-right: 0rem !important;
+    padding-bottom: 0rem !important;
+    padding-left: 0rem !important;
+  }
+
+  .margin-right {
+    margin-top: 0rem !important;
+    margin-bottom: 0rem !important;
+    margin-left: 0rem !important;
+  }
+
+  .padding-right {
+    padding-top: 0rem !important;
+    padding-bottom: 0rem !important;
+    padding-left: 0rem !important;
+  }
+
+  .margin-bottom {
+    margin-top: 0rem !important;
+    margin-right: 0rem !important;
+    margin-left: 0rem !important;
+  }
+
+  .padding-bottom {
+    padding-top: 0rem !important;
+    padding-right: 0rem !important;
+    padding-left: 0rem !important;
+  }
+
+  .margin-left {
+    margin-top: 0rem !important;
+    margin-right: 0rem !important;
+    margin-bottom: 0rem !important;
+  }
+
+  .padding-left {
+    padding-top: 0rem !important;
+    padding-right: 0rem !important;
+    padding-bottom: 0rem !important;
+  }
+
+  .margin-horizontal {
+    margin-top: 0rem !important;
+    margin-bottom: 0rem !important;
+  }
+
+  .padding-horizontal {
+    padding-top: 0rem !important;
+    padding-bottom: 0rem !important;
+  }
+
+  .margin-vertical {
+    margin-right: 0rem !important;
+    margin-left: 0rem !important;
+  }
+
+  .padding-vertical {
+    padding-right: 0rem !important;
+    padding-left: 0rem !important;
+  }
+
+  /* Apply "..." at 100% width */
+  .truncate-width {
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* Removes native scrollbar */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    overflow: -moz-scrollbars-none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+</style></div><div class="color-schemes w-embed"><style>
+/* Color Schemes Controls*/
+<meta name="relume-color-schemes" content="false"/>
+
+  .color-scheme-1 {
+/*All sections should point to Color Scheme 1*/
+
+  }
+
+  .color-scheme-2 {
+    --color-scheme-1--text: var(--color-scheme-2--text);
+    --color-scheme-1--background: var(--color-scheme-2--background);
+    --color-scheme-1--foreground: var(--color-scheme-2--foreground);
+    --color-scheme-1--border: var(--color-scheme-2--border);
+    --color-scheme-1--accent: var(--color-scheme-2--accent);
+  }
+
+  .color-scheme-3 {
+    --color-scheme-1--text: var(--color-scheme-3--text);
+    --color-scheme-1--background: var(--color-scheme-3--background);
+    --color-scheme-1--foreground: var(--color-scheme-3--foreground);
+    --color-scheme-1--border: var(--color-scheme-3--border);
+    --color-scheme-1--accent: var(--color-scheme-3--accent);
+  }
+
+  .color-scheme-4 {
+    --color-scheme-1--text: var(--color-scheme-4--text);
+    --color-scheme-1--background: var(--color-scheme-4--background);
+    --color-scheme-1--foreground: var(--color-scheme-4--foreground);
+    --color-scheme-1--border: var(--color-scheme-4--border);
+    --color-scheme-1--accent: var(--color-scheme-4--accent);
+  }
+
+  .color-scheme-5 {
+    --color-scheme-1--text: var(--color-scheme-5--text);
+    --color-scheme-1--background: var(--color-scheme-5--background);
+    --color-scheme-1--foreground: var(--color-scheme-5--foreground);
+    --color-scheme-1--border: var(--color-scheme-5--border);
+    --color-scheme-1--accent: var(--color-scheme-5--accent);
+  }
+
+  .color-scheme-6 {
+    --color-scheme-1--text: var(--color-scheme-6--text);
+    --color-scheme-1--background: var(--color-scheme-6--background);
+    --color-scheme-1--foreground: var(--color-scheme-6--foreground);
+    --color-scheme-1--border: var(--color-scheme-6--border);
+    --color-scheme-1--accent: var(--color-scheme-6--accent);
+  }
+
+  .color-scheme-7 {
+    --color-scheme-1--text: var(--color-scheme-7--text);
+    --color-scheme-1--background: var(--color-scheme-7--background);
+    --color-scheme-1--foreground: var(--color-scheme-7--foreground);
+    --color-scheme-1--border: var(--color-scheme-7--border);
+    --color-scheme-1--accent: var(--color-scheme-7--accent);
+  }
+
+  .color-scheme-8 {
+    --color-scheme-1--text: var(--color-scheme-8--text);
+    --color-scheme-1--background: var(--color-scheme-8--background);
+    --color-scheme-1--foreground: var(--color-scheme-8--foreground);
+    --color-scheme-1--border: var(--color-scheme-8--border);
+    --color-scheme-1--accent: var(--color-scheme-8--accent);
+  }
+
+  .color-scheme-9 {
+    --color-scheme-1--text: var(--color-scheme-9--text);
+    --color-scheme-1--background: var(--color-scheme-9--background);
+    --color-scheme-1--foreground: var(--color-scheme-9--foreground);
+    --color-scheme-1--border: var(--color-scheme-9--border);
+    --color-scheme-1--accent: var(--color-scheme-9--accent);
+  }
+
+  .color-scheme-10 {
+    --color-scheme-1--text: var(--color-scheme-10--text);
+    --color-scheme-1--background: var(--color-scheme-10--background);
+    --color-scheme-1--foreground: var(--color-scheme-10--foreground);
+    --color-scheme-1--border: var(--color-scheme-10--border);
+    --color-scheme-1--accent: var(--color-scheme-10--accent);
+  }
+  
+/* Inherit slider dot colors */
+.w-slider-dot {
+  background-color: var(--color-scheme-1--text);
+  opacity: 0.20;
+}
+
+.w-slider-dot.w-active {
+  background-color: var(--color-scheme-1--text);
+  opacity: 1;
+}
+
+/* Override .w-slider-nav-invert styles */
+.w-slider-nav-invert .w-slider-dot {
+  background-color: var(--color-scheme-1--text) !important;
+  opacity: 0.20 !important;
+}
+
+.w-slider-nav-invert .w-slider-dot.w-active {
+  background-color: var(--color-scheme-1--text) !important;
+  opacity: 1 !important;
+}
+
+</style></div></div><div class="modal-contact" data-lenis-prevent="true"><div class="padding-full"><div class="container-large"><div class="modal-contact_layout"><div class="side left"><img alt="Abstract gradient visual" class="contact_modal-image" loading="lazy" sizes="(max-width: 1248px) 100vw, 1248px" src="/media/img/sq-2.webp" srcset="/media/img/sq-2.webp 1248w"/></div><div class="side right"><div class="w-embed w-script"></div><a class="close-icon modal-close w-inline-block" data-w-id="9a5b1e57-bb15-5458-d5bb-a66251b642a8" href="#"><div class="icon-square-wrapper-xxsmal"><div class="icon-embed-xxsmall w-embed"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M12.7135 4.22876L8.94101 7.99927L12.2418 11.3L12.7135 11.7708L11.7701 12.7141L11.2994 12.2424L7.99863 8.94165L4.22812 12.7141L3.28574 11.7717L7.05624 7.99927L3.75644 4.70044L3.28574 4.22876L4.22812 3.28638L4.6998 3.75708L7.99863 7.05688L11.7711 3.28638L12.7135 4.22876Z" fill="currentColor"></path>
+</svg></div></div></a><div class="form-box"><h2 class="modal-title">Let’s Be in Touch</h2><div class="form-inner"><div class="w-embed"><form action="/forms/demo" class="sf-form" data-name="Talk to Us" method="post" novalidate="">
+<!-- Fixed Campaign -->
+<div class="fields-grid">
+<div class="field">
+<label class="label" for="first_name">First Name </label>
+<input autocomplete="given-name" class="input" id="first_name" maxlength="40" name="first_name" placeholder="John" type="text"/>
+<div aria-live="polite" class="error-message"></div>
+</div>
+<div class="field">
+<label class="label" for="last_name">Last Name </label>
+<input autocomplete="family-name" class="input" id="last_name" maxlength="80" name="last_name" placeholder="Doe" type="text"/>
+<div aria-live="polite" class="error-message"></div>
+</div>
+<div class="field">
+<label class="label" for="email">Email *</label>
+<input autocomplete="email" class="input" id="email" inputmode="email" maxlength="80" name="email" placeholder="john@company.com" required="" type="email"/>
+<div aria-live="polite" class="error-message"></div>
+</div>
+<div class="field">
+<label class="label" for="phone">Phone *</label>
+<input autocomplete="tel" class="input" id="phone" inputmode="tel" maxlength="40" name="phone" required="" type="tel"/>
+<div aria-live="polite" class="error-message"></div>
+</div>
+<div class="field company">
+<label class="label" for="company">Company</label>
+<input autocomplete="organization" class="input" id="company" maxlength="40" name="company" placeholder="Company" type="text"/>
+<div aria-live="polite" class="error-message"></div>
+</div>
+</div>
+<div class="field field--full field--message">
+<label class="label" for="00Nan00000Hgo3R">Message</label>
+<textarea class="textarea" id="00Nan00000Hgo3R" name="00Nan00000Hgo3R" placeholder="Start typing here...." rows="6" wrap="soft"></textarea>
+<div aria-live="polite" class="error-message"></div>
+</div>
+<div class="field field--full">
+<div aria-live="polite" class="error-message"></div>
+</div>
+<!-- GCLID -->
+<!-- UTM Source -->
+<!-- UTM Medium -->
+<!-- UTM Campaign -->
+<!-- UTM Term -->
+<!-- UTM Content -->
+<button class="submit" type="submit">Submit Form</button>
+</form></div></div></div></div></div></div></div></div><main class="main-wrapper"><div class="header w-nav" data-animation="default" data-collapse="medium" data-duration="600" data-easing="ease-out-quart" data-easing2="ease-out-quart" data-w-id="6ba084e3-c221-ab18-5333-ed24f92b0832" fs-scrolldisable-element="smart-nav" role="banner"><div class="navbar_container _2-colomns"><a class="navbar_logo-link w-nav-brand" href="/" id="w-node-_6ba084e3-c221-ab18-5333-ed24f92b0834-f92b0832"><div class="logo_wrapper"><svg class="brand-logo" fill="none" viewBox="0 0 116 24" width="100%" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Azura Grid" xmlns="http://www.w3.org/2000/svg"><rect x="1.1" y="1.1" width="21.8" height="21.8" stroke="currentColor" stroke-width="2.2"/><path d="M12 1.1V22.9M1.1 12H22.9" stroke="currentColor" stroke-width="1.2"/><rect x="12" y="12" width="10.9" height="10.9" fill="currentColor"/><path d="M34 20L40 4L46 20M36.4 14H43.6M51 4H63L51 20H63M68 4V14A6 6 0 0 0 80 14V4M85 20V4H92A4.5 4.5 0 0 1 92 13H85M91.5 13L97 20M102 20L108 4L114 20M104.4 14H111.6" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter" stroke-linecap="butt"/></svg></div></a><div class="navbar_button-wrapper simplified" id="w-node-_6ba084e3-c221-ab18-5333-ed24f92b0845-f92b0832"><div class="hide-mobilde"><a class="button is-link is-icon is-alternate w-inline-block" data-w-id="5300f887-a648-f555-d213-462bf0170615" href="#"><div class="button-text">Speak to a Specialist</div><div class="icon-square-wrapper-xxsmal is-white"><div class="icon-1x1-xxsmall-arrow absolute w-embed"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.9993 10V4H5.99935M4.16602 11.8333L11.3327 4.66667" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div><div class="icon-1x1-xxsmall-arrow w-embed"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.9993 10V4H5.99935M4.16602 11.8333L11.3327 4.66667" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div></div></a></div><a class="button is-icon is-alternate phone hide w-inline-block" data-w-id="6ba084e3-c221-ab18-5333-ed24f92b0849" href="tel:+15550100199"><div class="button-text">(555) 010-0199</div><div class="icon-square-wrapper-xxsmal"><div class="icon-1x1-xxsmall-phone w-embed"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M2.00874 2L2.00131 2.49246C2.00044 2.55043 2 2.6085 2 2.66667C2 4.73531 2.55469 6.67593 3.52377 8.34627C4.51624 10.0569 5.94313 11.4837 7.65373 12.4762C9.32407 13.4453 11.2647 14 13.3333 14H14V9.62587L10.5163 8.60127L9.36153 9.8042C8.03493 9.06433 6.93567 7.96507 6.19578 6.63849L7.39873 5.48367L6.37412 2H2.00874Z" fill="currentColor"></path>
+</svg></div></div></a><a class="button is-alternate is-phone w-inline-block" data-w-id="21090c98-8c48-ac3e-7528-2d111365df75" href="#"><div class="icon-square-wrapper-transparent"><div class="icon-embed-xsmall-phone w-embed" data-w-id="21090c98-8c48-ac3e-7528-2d111365df77"><svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M9 4H4V6C4 13.732 10.268 20 18 20H20V15L16 13L14.5 14.5C12 13.5 10.5 12 9.5 9.5L11 8L9 4Z" fill="white"></path>
+</svg></div></div><div class="button-text relative" data-w-id="21090c98-8c48-ac3e-7528-2d111365df78">(555) 010-0199</div><div class="icon-square-wrapper-transparent absolute"><div class="icon-embed-xsmall-phone w-embed" data-w-id="70b0174a-5ca6-d046-9b4a-dea4270d585f"><svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M9 4H4V6C4 13.732 10.268 20 18 20H20V15L16 13L14.5 14.5C12 13.5 10.5 12 9.5 9.5L11 8L9 4Z" fill="white"></path>
+</svg></div></div><div class="blue-gradient"></div></a></div></div></div><div class="lightbox-wrap"><a class="lightbox-trigger w-button" data-popup="open" href="#">Button Text</a><div class="container"><div class="lightbox_block"><div class="lightbox_content"><div class="margin-bottom margin-xxsmall"><p class="heading-style-h6 text-color-white">Before You Buy LED: 6 Things Your Vendor Should Actually Do</p></div><div class="margin-bottom margin-small"><p class="text-size-small text-color-white">Most LED projects don’t fail because of the display. They fail because the vendor wasn’t prepared for reality.</p></div><a class="button is-icon is-alternate open-download-form w-inline-block" data-w-id="dcadfbb2-897a-89c8-d686-8e4e2c79b60a" href="#"><div class="button-text">Download the Full Guide<br/></div><div class="icon-square-wrapper-xxsmal"><div class="icon-1x1-xxsmall-download up w-embed"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.16797 9.16675L8.0013 12.0001L10.8346 9.16675" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+<path d="M3.33203 13.3333H12.6654" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+<path d="M8 2.66675V11.3334" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div><div class="icon-1x1-xxsmall-download w-embed"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.16797 9.16675L8.0013 12.0001L10.8346 9.16675" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+<path d="M3.33203 13.3333H12.6654" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+<path d="M8 2.66675V11.3334" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div></div></a><a class="popup-button hide w-inline-block" ga-action="click" ga-category="CTA" ga-label="Lead magnet" href="#"><div class="popup-text">Download the Full Guide</div><svg class="icon-10x10" fill="none" viewbox="0 0 16 16" width="100%" xmlns="http://www.w3.org/2000/svg"><path d="M13.3 3.69067L10.9773 1.36667C10.0953 0.485333 8.92332 0 7.67732 0H4.66732C2.82932 0 1.33398 1.49533 1.33398 3.33333V12.6667C1.33398 14.5047 2.82932 16 4.66732 16H11.334C13.172 16 14.6673 14.5047 14.6673 12.6667V6.99C14.6673 5.74267 14.1813 4.572 13.3 3.69067ZM12.3573 4.634C12.5693 4.84533 12.7487 5.08067 12.894 5.334H9.99998C9.63198 5.334 9.33332 5.03467 9.33332 4.66733V1.77267C9.58665 1.918 9.82198 2.09733 10.034 2.30933L12.3567 4.63333L12.3573 4.634ZM13.334 12.6673C13.334 13.77 12.4367 14.6673 11.334 14.6673H4.66732C3.56465 14.6673 2.66732 13.77 2.66732 12.6673V3.33333C2.66732 2.23067 3.56465 1.33333 4.66732 1.33333H7.67732C7.78598 1.33333 7.89398 1.33867 8.00065 1.34867V4.66667C8.00065 5.76933 8.89798 6.66667 10.0007 6.66667H13.3187C13.3287 6.77333 13.334 6.88133 13.334 6.99V12.6673ZM10.472 10.7373C10.7327 10.9973 10.7327 11.4193 10.472 11.68L9.39665 12.756C9.01198 13.1407 8.50598 13.3333 8.00065 13.3333C7.49532 13.3333 6.98932 13.1407 6.60465 12.756L5.52932 11.68C5.26865 11.4193 5.26865 10.9973 5.52932 10.7373C5.78998 10.4767 6.21132 10.4767 6.47198 10.7373L7.33398 11.5993V8.66733C7.33398 8.29933 7.63198 8.00067 8.00065 8.00067C8.36932 8.00067 8.66732 8.29933 8.66732 8.66733V11.5993L9.52932 10.7373C9.78998 10.4767 10.2113 10.4767 10.472 10.7373Z" fill="currentColor"></path></svg></a></div><div class="lightbox_img-wrap"><img alt="Abstract gradient visual" src="/media/img/land-0.webp"/></div><div class="modal-download-form-close" data-w-id="dcadfbb2-897a-89c8-d686-8e4e2c79b618"><a class="close-icon pop-up w-inline-block" data-w-id="dcadfbb2-897a-89c8-d686-8e4e2c79b619" href="#"><div class="icon-square-wrapper-xxsmal is-white"><div class="icon-embed-xxsmall w-embed"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M12.7135 4.22876L8.94101 7.99927L12.2418 11.3L12.7135 11.7708L11.7701 12.7141L11.2994 12.2424L7.99863 8.94165L4.22812 12.7141L3.28574 11.7717L7.05624 7.99927L3.75644 4.70044L3.28574 4.22876L4.22812 3.28638L4.6998 3.75708L7.99863 7.05688L11.7711 3.28638L12.7135 4.22876Z" fill="currentColor"></path>
+</svg></div></div></a></div></div></div></div><section class="section_header111 text-color-white dark"><div class="padding-global"><div class="container-large"><div class="header111_component"><div class="padding-section-medium"><div class="header111_content-wrapper"><div class="header111_content-left"><div class="margin-top margin-large"><div class="margin-bottom margin-xsmall"><h1 class="heading-style-h1">Fine-Pitch LED Video Walls, Engineered as Complete Systems</h1></div><div class="max-width-medium"><p class="text-size-medium">Seamless, true-to-life visuals designed for close viewing—fully integrated into architectural environments, not just mounted on walls.</p></div><div class="margin-top margin-medium hide"><div class="button-group"><a class="button is-icon is-alternate w-inline-block" data-w-id="31e82103-8b8a-d088-d645-24ca91283578" href="#"><div class="button-text">Watch the Experience<br/></div><div class="icon-square-wrapper-xxsmal"><div class="icon-1x1-xxsmall-arrow w-embed"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.9993 10V4H5.99935M4.16602 11.8333L11.3327 4.66667" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div><div class="icon-1x1-xxsmall-arrow absolute w-embed"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.9993 10V4H5.99935M4.16602 11.8333L11.3327 4.66667" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div></div></a></div></div></div></div><div class="header111_content-right"><div class="request_form-wrapper"><div class="margin-bottom margin-medium"><div class="form-block w-form"><form action="/forms/demo" class="form-wrap" data-name="Product Landings" data-sf-form="" data-wf-element-id="4acba0c3-7427-35cc-ad44-150288ce9d21" data-wf-page-id="6a1d719c8d055b96bad2702c" id="wf-form-Product-Landings" method="post" name="wf-form-Product-Landings"><input class="input-field w-input" data-name="first_name" id="first_name" maxlength="256" name="first_name" placeholder="First Name" type="text"/><input class="input-field w-input" data-name="last_name" id="last_name" maxlength="256" name="last_name" placeholder="Last Name" type="text"/><input class="input-field w-node-e6f9f2a1-a4ec-6776-66bd-95409e09c10b-bad2702c w-input" data-name="email" id="email" maxlength="256" name="email" placeholder="Email*" required="" type="email"/><input class="input-field w-node-e03627a7-20d1-1f33-293c-2350303bd47d-bad2702c w-input" data-name="company" id="company" maxlength="256" name="company" placeholder="Company Name" type="text"/><input class="input-field w-node-_5ae693d5-059d-f303-76e8-5c108b30464e-bad2702c w-input" data-input="phone-only" data-name="phone" id="phone" maxlength="10" name="phone" placeholder="Phone Number*" required="" type="tel"/><div data-select="wrapper"><div class="select-dropdown w-dropdown" data-delay="0" data-hover="false" data-select="dropdown"><div class="select-toggle is-input w-dropdown-toggle" data-select="toggle"><div data-select="label">Project Type</div><svg class="select-icon" fill="none" viewbox="0 0 19 20" width="100%" xmlns="http://www.w3.org/2000/svg"><path clip-rule="evenodd" d="M4.64805 7.11534C4.90274 6.84502 5.31567 6.84502 5.57036 7.11534L9.45704 11.2412L13.3437 7.11534C13.5984 6.84502 14.0113 6.84501 14.266 7.11534C14.5207 7.38571 14.5207 7.82408 14.266 8.09445L9.91821 12.7099C9.66352 12.9802 9.25056 12.9802 8.99586 12.7099L4.64805 8.09445C4.39336 7.82408 4.39336 7.38571 4.64805 7.11534Z" fill="currentColor" fill-rule="evenodd"></path></svg></div><nav class="select-navigation w-dropdown-list"><div class="select_links-wrap"><a class="select-link w-dropdown-link" data-select="option" href="#">Commercial Space</a><a class="select-link w-dropdown-link" data-select="option" href="#">Residential Installation</a><a class="select-link w-dropdown-link" data-select="option" href="#">Art Gallery / Exhibition</a><a class="select-link w-dropdown-link" data-select="option" href="#">Event / Pop-Up</a><a class="select-link w-dropdown-link" data-select="option" href="#">Other</a></div></nav></div><input class="display-none w-input" data-name="00Nan00000NkNcJ" data-select="input" id="00Nan00000NkNcJ" maxlength="256" name="00Nan00000NkNcJ" placeholder="Project Type" required="" type="text"/></div><textarea class="input-field text-area w-node-_4f7ac3ec-d096-58cc-8ed7-08d46675c81e-bad2702c w-input" data-name="description" id="description" maxlength="5000" name="description" placeholder="Additional Notes"></textarea><input class="submit-button w-button" data-wait="Please wait..." id="w-node-_4acba0c3-7427-35cc-ad44-150288ce9d28-bad2702c" type="submit" value="Request Information"/></form><div class="form_success w-form-done"><div>Thanks for signing up!</div></div><div class="w-form-fail"><div>Oops! Something went wrong while submitting the form.</div></div></div><div class="w-embed w-script"></div></div><div class="divider-horizontal light"></div><div class="margin-top margin-medium"><div class="w-dyn-list"><div class="layout29_item-list w-dyn-items" role="list"><div class="layout29_item w-dyn-item" role="listitem"><div class="layout29_item-icon-wrapper"><img alt="" class="icon-1x1-xxsmall" loading="lazy" src="/media/icon.svg"/></div><p class="text-size-small button-text">Architectural-grade system, fully integrated</p></div><div class="layout29_item w-dyn-item" role="listitem"><div class="layout29_item-icon-wrapper"><img alt="" class="icon-1x1-xxsmall" loading="lazy" src="/media/icon.svg"/></div><p class="text-size-small button-text">Curated world-class content</p></div><div class="layout29_item w-dyn-item" role="listitem"><div class="layout29_item-icon-wrapper"><img alt="" class="icon-1x1-xxsmall" loading="lazy" src="/media/icon.svg"/></div><p class="text-size-small button-text">5-year system warranty</p></div><div class="layout29_item w-dyn-item" role="listitem"><div class="layout29_item-icon-wrapper"><img alt="" class="icon-1x1-xxsmall" loading="lazy" src="/media/icon.svg"/></div><p class="text-size-small button-text">Installed worldwide by certified experts</p></div></div></div></div></div></div></div></div></div></div></div><div class="header111_background-image-wrapper"><div class="video-full-overlay-layer-gradient"></div><div class="image-overlay-layer"></div><div class="gallery13_component" fs-list-instance="gallery"><div class="gallery13_slider w-slider" data-animation="outin" data-autoplay="true" data-autoplay-limit="0" data-delay="4000" data-disable-swipe="false" data-duration="800" data-easing="ease-in-out-quad" data-hide-arrows="false" data-infinite="true" data-nav-spacing="3" fs-list-element="slider"><div class="gallery13_mask w-slider-mask"><div class="gallery13_slide w-slide"><div class="w-dyn-list"><script id="wf-template-0fdb84c3-f78a-5050-d2d7-73c49828855e" type="text/x-wf-template">%3Cdiv%20role%3D%22listitem%22%20class%3D%22gallery13_image-wrapper%20w-dyn-item%20w-dyn-repeater-item%22%3E%3Cimg%20alt%3D%22Abstract%20gradient%20visual%22%20loading%3D%22lazy%22%20src%3D%22%2Fmedia%2Fimg%2Fland-1.webp%22%20class%3D%22gallery13_image%22%2F%3E%3C%2Fdiv%3E</script><div class="w-dyn-items" fs-list-element="list" role="list"><div class="gallery13_image-wrapper w-dyn-item w-dyn-repeater-item" role="listitem"><img alt="Abstract gradient visual" class="gallery13_image" loading="lazy" src="/media/img/land-1.webp"/></div></div><div class="w-dyn-hide w-dyn-empty"><div>No items found.</div></div></div></div></div><div class="gallery13_arrow w-slider-arrow-left"><div class="gallery13_arrow-icon w-embed"><svg fill="none" height="100%" viewbox="0 0 16 16" width="100%" xmlns="http://www.w3.org/2000/svg">
+<path d="M3.31066 8.75001L9.03033 14.4697L7.96967 15.5303L0.439339 8.00001L7.96967 0.469676L9.03033 1.53034L3.31066 7.25001L15.5 7.25L15.5 8.75L3.31066 8.75001Z" fill="currentColor"></path>
+</svg></div></div><div class="gallery13_arrow w-slider-arrow-right"><div class="gallery13_arrow-icon w-embed"><svg fill="none" height="100%" viewbox="0 0 16 16" width="100%" xmlns="http://www.w3.org/2000/svg">
+<path d="M12.6893 7.25L6.96967 1.53033L8.03033 0.469666L15.5607 8L8.03033 15.5303L6.96967 14.4697L12.6893 8.75H0.5V7.25H12.6893Z" fill="currentColor"></path>
+</svg></div></div><div class="gallery13_slide-nav w-slider-nav w-round"></div></div></div></div></section><section class="section_clients-logo dark" data-w-id="0fdb84c3-f78a-5050-d2d7-73c498288569"><div class="padding-section-medium"><div class="container-medium"><div class="margin-bottom margin-small"><div class="text-align-center"><div class="max-width-large align-center"><p class="text-size-medium">Trusted by the industry leaders:</p></div></div></div></div><div class="logo_component"><div class="w-dyn-list"><div class="logo_list w-dyn-items" role="list"><div class="logo_wrapper_gray w-dyn-item" role="listitem"><img alt="" class="image_logo_gray" loading="lazy" src="/media/logos/pacifica-white.svg"/></div><div class="logo_wrapper_gray w-dyn-item" role="listitem"><img alt="" class="image_logo_gray" loading="lazy" src="/media/logos/hawks-white.svg"/></div><div class="logo_wrapper_gray w-dyn-item" role="listitem"><img alt="" class="image_logo_gray" loading="lazy" src="/media/logos/veldt-white.svg"/></div><div class="logo_wrapper_gray w-dyn-item" role="listitem"><img alt="" class="image_logo_gray" loading="lazy" src="/media/logos/meridian-white.svg"/></div><div class="logo_wrapper_gray w-dyn-item" role="listitem"><img alt="" class="image_logo_gray" loading="lazy" src="/media/logos/harlow-white.svg"/></div><div class="logo_wrapper_gray w-dyn-item" role="listitem"><img alt="" class="image_logo_gray" loading="lazy" src="/media/logos/crestwood-white.svg"/></div><div class="logo_wrapper_gray w-dyn-item" role="listitem"><img alt="" class="image_logo_gray" loading="lazy" src="/media/logos/valtorra-white.svg"/></div><div class="logo_wrapper_gray w-dyn-item" role="listitem"><img alt="" class="image_logo_gray" loading="lazy" src="/media/logos/lakeshore-white.svg"/></div><div class="logo_wrapper_gray w-dyn-item" role="listitem"><img alt="" class="image_logo_gray" loading="lazy" src="/media/logos/orlande-white.svg"/></div><div class="logo_wrapper_gray w-dyn-item" role="listitem"><img alt="" class="image_logo_gray" loading="lazy" src="/media/logos/grandcove-white.svg"/></div><div class="logo_wrapper_gray w-dyn-item" role="listitem"><img alt="" class="image_logo_gray" loading="lazy" src="/media/logos/solera-white.svg"/></div><div class="logo_wrapper_gray w-dyn-item" role="listitem"><img alt="" class="image_logo_gray" loading="lazy" src="/media/logos/twelfth-white.svg"/></div></div></div><div class="w-dyn-list"><div class="logo_list w-dyn-items" role="list"><div class="logo_wrapper_gray w-dyn-item" role="listitem"><img alt="" class="image_logo_gray" loading="lazy" src="/media/logos/pacifica-white.svg"/></div><div class="logo_wrapper_gray w-dyn-item" role="listitem"><img alt="" class="image_logo_gray" loading="lazy" src="/media/logos/hawks-white.svg"/></div><div class="logo_wrapper_gray w-dyn-item" role="listitem"><img alt="" class="image_logo_gray" loading="lazy" src="/media/logos/veldt-white.svg"/></div><div class="logo_wrapper_gray w-dyn-item" role="listitem"><img alt="" class="image_logo_gray" loading="lazy" src="/media/logos/meridian-white.svg"/></div><div class="logo_wrapper_gray w-dyn-item" role="listitem"><img alt="" class="image_logo_gray" loading="lazy" src="/media/logos/harlow-white.svg"/></div><div class="logo_wrapper_gray w-dyn-item" role="listitem"><img alt="" class="image_logo_gray" loading="lazy" src="/media/logos/crestwood-white.svg"/></div><div class="logo_wrapper_gray w-dyn-item" role="listitem"><img alt="" class="image_logo_gray" loading="lazy" src="/media/logos/valtorra-white.svg"/></div><div class="logo_wrapper_gray w-dyn-item" role="listitem"><img alt="" class="image_logo_gray" loading="lazy" src="/media/logos/lakeshore-white.svg"/></div><div class="logo_wrapper_gray w-dyn-item" role="listitem"><img alt="" class="image_logo_gray" loading="lazy" src="/media/logos/orlande-white.svg"/></div><div class="logo_wrapper_gray w-dyn-item" role="listitem"><img alt="" class="image_logo_gray" loading="lazy" src="/media/logos/grandcove-white.svg"/></div><div class="logo_wrapper_gray w-dyn-item" role="listitem"><img alt="" class="image_logo_gray" loading="lazy" src="/media/logos/solera-white.svg"/></div><div class="logo_wrapper_gray w-dyn-item" role="listitem"><img alt="" class="image_logo_gray" loading="lazy" src="/media/logos/twelfth-white.svg"/></div></div></div></div></div></section><section class="section_video-full dark"><div class="layout605_component"><div class="padding-global"><div class="container-large"><div class="padding-section-medium"><div class="text-align-center"><div class="max-width-large align-center text-color-white"><div class="margin-bottom margin-xsmall"><h2 class="heading-style-h2">Introducing Lumen by Azura Grid</h2></div><p class="text-size-medium">Lumen is a fully engineered LED display system built for environments where precision, consistency, and visual impact matter. Unlike traditional panels, it’s designed as a complete system—delivering seamless performance across the entire display.</p></div></div></div></div></div><div class="video-full-wrapper"><div class="video-full-overlay-layer-gradient"></div><div class="video-full w-embed"><div class="w-background-video w-background-video-atom" style="width: 100%; height: 100%;">
+<video data-object-fit="cover" data-wf-ignore="true" loop="" muted="" playsinline="" preload="none">
+<source data-lazysrc="/media/video/loop-1.mp4" data-wf-ignore="true"/>
+</video>
+</div></div></div></div></section><section class="section_layout513 base"><div class="padding-global"><div class="container-large"><div class="padding-section-large"><div class="layout513_component"><div class="layout513_content"><div class="layout513_content-top"><h2 class="heading-style-h2">Performance That Matches the Environment</h2></div><div class="margin-top margin-large"><div class="button-group align-center"><a class="button is-outline is-icon w-inline-block" data-w-id="fbe79bcc-217f-7854-651b-72fda3c71786" data-wf--outline-button--variant="base" href="#"><div class="button-text">Learn More</div><div class="icon-square-wrapper-xxsmal"><div class="icon-1x1-xxsmall-arrow w-embed"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.9993 10V4H5.99935M4.16602 11.8333L11.3327 4.66667" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div><div class="icon-1x1-xxsmall-arrow absolute w-embed"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.9993 10V4H5.99935M4.16602 11.8333L11.3327 4.66667" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div></div></a></div></div></div><div class="w-dyn-list"><div class="features-vertical-cards w-dyn-items" role="list"><div class="features-item-hor min-height w-dyn-item" role="listitem"><div class="feature_hor_card-image-wrapper position-absolute"><div class="feature_hor_card-video w-embed"><div class="w-background-video w-background-video-atom" style="width: 100%; height: 100%;">
+<video data-object-fit="cover" data-wf-ignore="true" loop="" muted="" playsinline="" preload="none">
+<source data-lazysrc="/media/video/loop-0.mp4" data-wf-ignore="true"/>
+</video>
+</div></div></div><div class="feature-text-bottom"><div class="layout394_card-content"><div class="margin-botton2 margin-xxsmall"><h1 class="heading-style-h3">Up to 2000 nits Brightness</h1></div><p class="text-size-small">Up to 2000 nits Brightness</p></div></div></div><div class="features-item-hor min-height w-dyn-item" role="listitem"><div class="feature_hor_card-image-wrapper position-absolute"><div class="feature_hor_card-video w-embed"><div class="w-background-video w-background-video-atom" style="width: 100%; height: 100%;">
+<video data-object-fit="cover" data-wf-ignore="true" loop="" muted="" playsinline="" preload="none">
+<source data-lazysrc="/media/video/loop-0.mp4" data-wf-ignore="true"/>
+</video>
+</div></div></div><div class="feature-text-bottom"><div class="layout394_card-content"><div class="margin-botton2 margin-xxsmall"><h1 class="heading-style-h3">1,000,000:1 Contrast</h1></div><p class="text-size-small">Deep blacks that vanish into darkness.</p></div></div></div><div class="features-item-hor min-height w-dyn-item" role="listitem"><div class="feature_hor_card-image-wrapper position-absolute"><div class="feature_hor_card-video w-embed"><div class="w-background-video w-background-video-atom" style="width: 100%; height: 100%;">
+<video data-object-fit="cover" data-wf-ignore="true" loop="" muted="" playsinline="" preload="none">
+<source data-lazysrc="/media/video/loop-0.mp4" data-wf-ignore="true"/>
+</video>
+</div></div></div><div class="feature-text-bottom"><div class="layout394_card-content"><div class="margin-botton2 margin-xxsmall"><h1 class="heading-style-h3">3,840–7,680 Hz Refresh Rates</h1></div><p class="text-size-small">Smooth, flicker-free visuals.</p></div></div></div><div class="features-item-hor min-height w-dyn-item" role="listitem"><div class="feature_hor_card-image-wrapper position-absolute"><div class="feature_hor_card-video w-embed"><div class="w-background-video w-background-video-atom" style="width: 100%; height: 100%;">
+<video data-object-fit="cover" data-wf-ignore="true" loop="" muted="" playsinline="" preload="none">
+<source data-lazysrc="/media/video/loop-0.mp4" data-wf-ignore="true"/>
+</video>
+</div></div></div><div class="feature-text-bottom"><div class="layout394_card-content"><div class="margin-botton2 margin-xxsmall"><h1 class="heading-style-h3">0.7–1.5 mm Fine Pitch LED</h1></div><p class="text-size-small">Sharp visuals at close range.</p></div></div></div></div></div></div></div></div></div></section><section class="section_comparison"><div class="padding-global"><div class="container-large"><div class="padding-section-large padding-custom1"><div class="comparison_component"><div class="margin-bottom margin-large"><div class="text-align-center"><div class="max-width-medium align-center"><div class="margin-bottom margin-xsmall"><h2 class="heading-style-h2">Why Lumen vs Standard LED Walls</h2></div><p class="text-size-medium">Lumen is engineered as a complete system. Standard LED walls are assembled from panels.</p></div></div></div><div class="max-width-xlarge align-center"><div class="w-layout-grid comparison_grid-list"><div class="comparison_plan standard"><div class="comparison_content-top"><div class="margin-bottom margin-medium"><h3 class="heading-style-h3 text-color-grey">Standard LED Walls</h3></div><div class="rich-txt-standard-card text-color-grey w-richtext"><ul role="list"><li>Visible seams between panels</li><li>Inconsistent surface over time</li><li>Bulky mounting and structure</li><li>Limited close-view performance</li><li>Lower contrast and color accuracy</li><li>Exposed hardware and framing</li><li>Panel-to-panel inconsistencies</li></ul></div></div></div><div class="comparison_plan"><div class="comparison_content-top"><div class="margin-bottom margin-medium"><h3 class="heading-style-h3">Lumen</h3></div></div><div class="rich-txt-azg-card w-richtext"><ul role="list"><li>Fine-pitch COB for true close-view clarity</li><li>Seamless, flush surface (no visible breaks)</li><li>Precision-aligned installation</li><li>Deep contrast and accurate color (HDR)</li><li>Ultra-slim, architectural fit</li><li>Clean finish (no exposed hardware)</li><li>Uniform visuals across the entire display</li></ul></div></div></div></div></div><div class="w-embed"><style>
+.rich-txt-azg-card ul {
+    list-style-type: none;
+}
+.rich-txt-azg-card ul > li::before {
+    content: "";
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    background-image: url('/media/icon.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    margin-right: 10px;
+    vertical-align: middle;
+}
+</style>
+<style>
+.rich-txt-standard-card ul {
+    list-style-type: none;
+}
+.rich-txt-standard-card ul > li::before {
+    content: "";
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    background-image: url('/media/icon.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    margin-right: 10px;
+    vertical-align: middle;
+}
+</style></div></div></div></div></section><section class="section_layout423 base"><div class="padding-full"><div class="container-large"><div class="padding-section-large padding-custom1"><div class="layout423_component"><div class="margin-bottom margin-large"><div class="text-align-center"><div class="max-width-medium align-center"><div class="margin-bottom margin-xsmall"><h2 class="heading-style-h2">Immersive LED Solutions</h2></div><p class="text-size-regular">Purpose-built LED systems designed for luxury retail, corporate spaces, galleries, and cultural environments—combining precision engineering with unforgettable visual storytelling.</p></div></div></div><div class="layout423_grid-list w-dyn-list"><div class="layout423_row w-dyn-items" role="list"><div class="layout423_card text-color-white w-dyn-item" role="listitem"><div class="layout423_card-title-preview active"><h3 class="heading-style-h4">All-In-One LED Walls</h3></div><div class="layout423_image-wrapper"><div class="layout423_overlay"></div><div class="layout423_overlay-gradient"></div><img alt="Abstract gradient visual" class="layout423_image" loading="lazy" src="/media/img/land-2.webp"/></div><div class="layout423_card-content"><div class="layout423_card-content-top"><div class="text-align-center"><h3 class="heading-style-h2">All-In-One LED Walls</h3></div><div class="margin-top margin-xsmall is-alternate text-align-center"><div class="w-richtext"><p>Preconfigured systems for rapid deployment in sales galleries.</p></div></div><div class="margin-top margin-small"><div class="button-group"><a class="button is-outline is-icon is-alternate header-button w-inline-block" data-w-id="c6f71831-9774-7775-5bd4-c87d5fc37e5e" href="#"><div class="button-text" data-w-id="c6f71831-9774-7775-5bd4-c87d5fc37e5f">Learn More</div><div class="icon-square-wrapper-xxsmal is-white"><div class="icon-1x1-xxsmall-arrow absolute w-embed"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.9993 10V4H5.99935M4.16602 11.8333L11.3327 4.66667" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div><div class="icon-1x1-xxsmall-arrow w-embed"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.9993 10V4H5.99935M4.16602 11.8333L11.3327 4.66667" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div></div></a></div></div></div><div class="layout423_card-content-bottom"></div></div></div><div class="layout423_card text-color-white w-dyn-item" role="listitem"><div class="layout423_card-title-preview active"><h3 class="heading-style-h4">Custom LED</h3></div><div class="layout423_image-wrapper"><div class="layout423_overlay"></div><div class="layout423_overlay-gradient"></div><img alt="Abstract gradient visual" class="layout423_image" loading="lazy" src="/media/img/land-2.webp"/></div><div class="layout423_card-content"><div class="layout423_card-content-top"><div class="text-align-center"><h3 class="heading-style-h2">Custom LED</h3></div><div class="margin-top margin-xsmall is-alternate text-align-center"><div class="w-richtext"><p>Architectural LED installations tailored to each development</p></div></div><div class="margin-top margin-small"><div class="button-group"><a class="button is-outline is-icon is-alternate header-button w-inline-block" data-w-id="c6f71831-9774-7775-5bd4-c87d5fc37e5e" href="#"><div class="button-text" data-w-id="c6f71831-9774-7775-5bd4-c87d5fc37e5f">Learn More</div><div class="icon-square-wrapper-xxsmal is-white"><div class="icon-1x1-xxsmall-arrow absolute w-embed"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.9993 10V4H5.99935M4.16602 11.8333L11.3327 4.66667" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div><div class="icon-1x1-xxsmall-arrow w-embed"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.9993 10V4H5.99935M4.16602 11.8333L11.3327 4.66667" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div></div></a></div></div></div><div class="layout423_card-content-bottom"></div></div></div><div class="layout423_card text-color-white w-dyn-item" role="listitem"><div class="layout423_card-title-preview active"><h3 class="heading-style-h4">Art Totem</h3></div><div class="layout423_image-wrapper"><div class="layout423_overlay"></div><div class="layout423_overlay-gradient"></div><img alt="Abstract gradient visual" class="layout423_image" loading="lazy" src="/media/img/land-2.webp"/></div><div class="layout423_card-content"><div class="layout423_card-content-top"><div class="text-align-center"><h3 class="heading-style-h2">Art Totem</h3></div><div class="margin-top margin-xsmall is-alternate text-align-center"><div class="w-richtext"><p>Digital sculpture for entrances, window displays, and experiential retail focal points.</p></div></div><div class="margin-top margin-small"><div class="button-group"><a class="button is-outline is-icon is-alternate header-button w-inline-block" data-w-id="c6f71831-9774-7775-5bd4-c87d5fc37e5e" href="#"><div class="button-text" data-w-id="c6f71831-9774-7775-5bd4-c87d5fc37e5f">Learn More</div><div class="icon-square-wrapper-xxsmal is-white"><div class="icon-1x1-xxsmall-arrow absolute w-embed"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.9993 10V4H5.99935M4.16602 11.8333L11.3327 4.66667" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div><div class="icon-1x1-xxsmall-arrow w-embed"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.9993 10V4H5.99935M4.16602 11.8333L11.3327 4.66667" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div></div></a></div></div></div><div class="layout423_card-content-bottom"></div></div></div><div class="layout423_card text-color-white w-dyn-item" role="listitem"><div class="layout423_card-title-preview active"><h3 class="heading-style-h4">Flex</h3></div><div class="layout423_image-wrapper"><div class="layout423_overlay"></div><div class="layout423_overlay-gradient"></div><img alt="Abstract gradient visual" class="layout423_image" loading="lazy" src="/media/img/land-0.webp"/></div><div class="layout423_card-content"><div class="layout423_card-content-top"><div class="text-align-center"><h3 class="heading-style-h2">Flex</h3></div><div class="margin-top margin-xsmall is-alternate text-align-center"><div class="w-richtext"><p>Adaptive systems for evolving showroom layouts.</p></div></div><div class="margin-top margin-small"><div class="button-group"><a class="button is-outline is-icon is-alternate header-button w-inline-block" data-w-id="c6f71831-9774-7775-5bd4-c87d5fc37e5e" href="#"><div class="button-text" data-w-id="c6f71831-9774-7775-5bd4-c87d5fc37e5f">Learn More</div><div class="icon-square-wrapper-xxsmal is-white"><div class="icon-1x1-xxsmall-arrow absolute w-embed"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.9993 10V4H5.99935M4.16602 11.8333L11.3327 4.66667" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div><div class="icon-1x1-xxsmall-arrow w-embed"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.9993 10V4H5.99935M4.16602 11.8333L11.3327 4.66667" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div></div></a></div></div></div><div class="layout423_card-content-bottom"></div></div></div></div></div><div class="w-embed w-script">
+<style>
+  .layout423_card-title-preview {
+    @media (max-width: 767px) {
+      writing-mode: unset;
+    }
+  }
+  </style></div></div></div></div></div></section><section class="section_benefits base"><div class="padding-global"><div class="container-large"><div class="padding-section-large padding-custom1"><div class="margin-bottom margin-small"><h2 class="heading-style-h2 text-align-center">Built for How Spaces Are Experienced</h2></div><div class="fs-benefits_instance" fs-tabs-element="tabs" fs-tabs-instance="fs-benefits" fs-tabs-layoutdirection="vertical"><div class="fs-benefits_content-wrapper w-dyn-list" fs-tabs-element="content"><div class="fs-benefits_content-list w-dyn-items" role="list"><div class="fs-benefits_content-item is-content-active w-dyn-item" role="listitem"><div class="benefits_tab-content"><div class="benefits_tab-image-wrapper radius-large"><div class="benefits_tab-overlay"></div><div class="benefits_tab-video w-embed"><div class="w-background-video w-background-video-atom" style="width: 100%; height: 100%;">
+<video data-object-fit="cover" data-wf-ignore="true" loop="" muted="" playsinline="" preload="none">
+<source data-lazysrc="/media/video/loop-1.mp4" data-wf-ignore="true"/>
+</video>
+</div></div></div></div></div><div class="fs-benefits_content-item is-content-active w-dyn-item" role="listitem"><div class="benefits_tab-content"><div class="benefits_tab-image-wrapper radius-large"><div class="benefits_tab-overlay"></div><img alt="" class="benefits_tab-image" loading="lazy" sizes="100vw" src="/media/img/land-2.webp" srcset="/media/img/land-2.webp 1200w"/><div class="benefits_tab-video w-embed"><div class="w-background-video w-background-video-atom" style="width: 100%; height: 100%;">
+<video data-object-fit="cover" data-wf-ignore="true" loop="" muted="" playsinline="" preload="none">
+<source data-lazysrc="" data-wf-ignore="true"/>
+</video>
+</div></div></div></div></div><div class="fs-benefits_content-item is-content-active w-dyn-item" role="listitem"><div class="benefits_tab-content"><div class="benefits_tab-image-wrapper radius-large"><div class="benefits_tab-overlay"></div><img alt="" class="benefits_tab-image" loading="lazy" src="/media/img/land-1.webp"/><div class="benefits_tab-video w-embed"><div class="w-background-video w-background-video-atom" style="width: 100%; height: 100%;">
+<video data-object-fit="cover" data-wf-ignore="true" loop="" muted="" playsinline="" preload="none">
+<source data-lazysrc="" data-wf-ignore="true"/>
+</video>
+</div></div></div></div></div><div class="fs-benefits_content-item is-content-active w-dyn-item" role="listitem"><div class="benefits_tab-content"><div class="benefits_tab-image-wrapper radius-large"><div class="benefits_tab-overlay"></div><img alt="" class="benefits_tab-image" loading="lazy" src="/media/img/land-1.webp"/><div class="benefits_tab-video w-embed"><div class="w-background-video w-background-video-atom" style="width: 100%; height: 100%;">
+<video data-object-fit="cover" data-wf-ignore="true" loop="" muted="" playsinline="" preload="none">
+<source data-lazysrc="" data-wf-ignore="true"/>
+</video>
+</div></div></div></div></div><div class="fs-benefits_content-item is-content-active w-dyn-item" role="listitem"><div class="benefits_tab-content"><div class="benefits_tab-image-wrapper radius-large"><div class="benefits_tab-overlay"></div><img alt="" class="benefits_tab-image" loading="lazy" sizes="100vw" src="/media/img/land-1.webp" srcset="/media/img/land-1.webp 1200w"/><div class="benefits_tab-video w-embed"><div class="w-background-video w-background-video-atom" style="width: 100%; height: 100%;">
+<video data-object-fit="cover" data-wf-ignore="true" loop="" muted="" playsinline="" preload="none">
+<source data-lazysrc="" data-wf-ignore="true"/>
+</video>
+</div></div></div></div></div><div class="fs-benefits_content-item is-content-active w-dyn-item" role="listitem"><div class="benefits_tab-content"><div class="benefits_tab-image-wrapper radius-large"><div class="benefits_tab-overlay"></div><img alt="" class="benefits_tab-image" loading="lazy" src="/media/img/land-2.webp"/><div class="benefits_tab-video w-embed"><div class="w-background-video w-background-video-atom" style="width: 100%; height: 100%;">
+<video data-object-fit="cover" data-wf-ignore="true" loop="" muted="" playsinline="" preload="none">
+<source data-lazysrc="" data-wf-ignore="true"/>
+</video>
+</div></div></div></div></div></div></div><div class="fs-benefits_tab-wrapper w-dyn-list" fs-tabs-element="menu"><div class="fs-benefits_tab-list no-scrollbar w-dyn-items" role="list"><div class="fs-benefits_tab-item benefits_tab-link is-tab-active w-dyn-item" role="listitem"><div class="fs-benefits_progress-bar" fs-tabs-element="progress"><div class="fs-benefits_progress-fill" fs-tabs-element="progress-fill"></div></div><div class="benefit-content-wrap"><div class="w-layout-hflex benefit-heading-wrap"><div class="icon-wrapper-24"><img alt="" loading="lazy" src="/media/icon.svg"/></div><div class="heading-style-h6 text-align-left" fs-tabs-element="name">Premium Flip-Chip COB Technology</div></div><div class="benefits_tab_description_wrapper"><div class="benefits_tab_description">Standard on all Lumen displays. Exceptional durability with resistance to impact, dust, and moisture. Plus energy-efficient operation for long-term reliability.</div></div></div></div><div class="fs-benefits_tab-item benefits_tab-link is-tab-active w-dyn-item" role="listitem"><div class="fs-benefits_progress-bar" fs-tabs-element="progress"><div class="fs-benefits_progress-fill" fs-tabs-element="progress-fill"></div></div><div class="benefit-content-wrap"><div class="w-layout-hflex benefit-heading-wrap"><div class="icon-wrapper-24"><img alt="" loading="lazy" src="/media/icon.svg"/></div><div class="heading-style-h6 text-align-left" fs-tabs-element="name">Museum-Quality Clarity</div></div><div class="benefits_tab_description_wrapper"><div class="benefits_tab_description">High-resolution display technology renders subtle gradients, intricate motion, and fine detail with remarkable depth, texture, and precision.</div></div></div></div><div class="fs-benefits_tab-item benefits_tab-link is-tab-active w-dyn-item" role="listitem"><div class="fs-benefits_progress-bar" fs-tabs-element="progress"><div class="fs-benefits_progress-fill" fs-tabs-element="progress-fill"></div></div><div class="benefit-content-wrap"><div class="w-layout-hflex benefit-heading-wrap"><div class="icon-wrapper-24"><img alt="" loading="lazy" src="/media/icon.svg"/></div><div class="heading-style-h6 text-align-left" fs-tabs-element="name">Seamless Architectural Integration</div></div><div class="benefits_tab_description_wrapper"><div class="benefits_tab_description">Designed to integrate directly into your space—not added onto it.</div></div></div></div><div class="fs-benefits_tab-item benefits_tab-link is-tab-active w-dyn-item" role="listitem"><div class="fs-benefits_progress-bar" fs-tabs-element="progress"><div class="fs-benefits_progress-fill" fs-tabs-element="progress-fill"></div></div><div class="benefit-content-wrap"><div class="w-layout-hflex benefit-heading-wrap"><div class="icon-wrapper-24"><img alt="" loading="lazy" src="/media/icon.svg"/></div><div class="heading-style-h6 text-align-left" fs-tabs-element="name">High Dynamic Range Performance</div></div><div class="benefits_tab_description_wrapper"><div class="benefits_tab_description">High-impact LED displays designed to attract attention and reinforce brand presence.</div></div></div></div><div class="fs-benefits_tab-item benefits_tab-link is-tab-active w-dyn-item" role="listitem"><div class="fs-benefits_progress-bar" fs-tabs-element="progress"><div class="fs-benefits_progress-fill" fs-tabs-element="progress-fill"></div></div><div class="benefit-content-wrap"><div class="w-layout-hflex benefit-heading-wrap"><div class="icon-wrapper-24"><img alt="" loading="lazy" src="/media/icon.svg"/></div><div class="heading-style-h6 text-align-left" fs-tabs-element="name">Built for Continuous Use</div></div><div class="benefits_tab_description_wrapper"><div class="benefits_tab_description">Engineered for 24/7 operation in demanding commercial environments. (16/7 for 105")</div></div></div></div><div class="fs-benefits_tab-item benefits_tab-link is-tab-active w-dyn-item" role="listitem"><div class="fs-benefits_progress-bar" fs-tabs-element="progress"><div class="fs-benefits_progress-fill" fs-tabs-element="progress-fill"></div></div><div class="benefit-content-wrap"><div class="w-layout-hflex benefit-heading-wrap"><div class="icon-wrapper-24"><img alt="" loading="lazy" src="/media/icon.svg"/></div><div class="heading-style-h6 text-align-left" fs-tabs-element="name">High Visibility Brightness</div></div><div class="benefits_tab_description_wrapper"><div class="benefits_tab_description">Commanding 2,500 nits ensures your content stays vivid and clear, even in direct sunlight. Your message gets seen..</div></div></div></div></div></div><div class="fs-benefits_styles w-embed w-script"><style>
+/* Hide Tabs elements by default until they are loaded */
+[data-wf-domain] [fs-tabs-instance] {opacity: 0;}
+</style>
+<style>
+.fs-benefits_tab-item.benefits_tab-link {
+	max-height: unset !important;
+}
+
+.benefits_tab_description_wrapper {
+  position: relative;
+  overflow: hidden;
+  max-height: 0;
+  transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1) 0.15s;
+}
+
+.is-tab-active {
+	.benefits_tab_description_wrapper {
+  	opacity: 1;
+    max-height: 7rem;
+    padding: 1rem 0 0;
+  }
+}
+</style></div><div class="no-scrollbar w-embed"><style>
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  width: none;
+  -ms-overflow-style: none;
+}
+</style></div></div><div class="margin-top margin-medium hide"><div class="button-group is-center"><a class="button is-outline is-icon w-inline-block" data-w-id="fbe79bcc-217f-7854-651b-72fda3c71786" data-wf--outline-button--variant="base" href="#"><div class="button-text">Download Brochure</div><div class="icon-square-wrapper-xxsmal"><div class="icon-1x1-xxsmall-arrow w-embed"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.9993 10V4H5.99935M4.16602 11.8333L11.3327 4.66667" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div><div class="icon-1x1-xxsmall-arrow absolute w-embed"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.9993 10V4H5.99935M4.16602 11.8333L11.3327 4.66667" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div></div></a></div></div></div></div></div></section><section class="section_servise-cards base"><div class="padding-global"><div class="container-large"><div class="padding-section-medium"><div class="gallery21_component"><div class="margin-bottom margin-large"><div class="max-width-medium"><div class="margin-bottom margin-xsmall"><h2 class="heading-style-h2">Configured for Your Space</h2></div><p>Lumen systems are tailored based on the environment and use case:</p></div></div><div class="fs-slider-1_instance" fs-slider-instance="fs-slider-1" fs-slider-type="cms"><div class="fs-slider-1_list-wrapper w-dyn-list" fs-slider-element="list-wrapper"><div class="fs-slider-1_list w-dyn-items" fs-slider-element="list" role="list"><div class="fs-slider-1_slide small w-dyn-item" fs-slider-element="slide" role="listitem"><div class="service-card small"><div class="product_card_background-image-wrapper"><div class="image-overlay-layer"><div class="layout423_overlay-gradient"></div></div><img alt="" class="product_card_background-image" loading="lazy" src="/media/img/land-2.webp"/></div><div class="service-card-content text-color-white"><h3 class="heading-style-h3">Composition</h3><div class="margin-top margin-xsmall is-alternate text-align-center"><p class="text-size-small text-align-left">Design-integrated displays for galleries and architectural projects</p></div></div></div></div><div class="fs-slider-1_slide small w-dyn-item" fs-slider-element="slide" role="listitem"><div class="service-card small"><div class="product_card_background-image-wrapper"><div class="image-overlay-layer"><div class="layout423_overlay-gradient"></div></div><img alt="" class="product_card_background-image" loading="lazy" src="/media/img/land-0.webp"/></div><div class="service-card-content text-color-white"><h3 class="heading-style-h3">Integration</h3><div class="margin-top margin-xsmall is-alternate text-align-center"><p class="text-size-small text-align-left">Wall-mounted installations for corporate and retail spaces</p></div></div></div></div><div class="fs-slider-1_slide small w-dyn-item" fs-slider-element="slide" role="listitem"><div class="service-card small"><div class="product_card_background-image-wrapper"><div class="image-overlay-layer"><div class="layout423_overlay-gradient"></div></div><img alt="" class="product_card_background-image" loading="lazy" src="/media/img/land-0.webp"/></div><div class="service-card-content text-color-white"><h3 class="heading-style-h3">Presence</h3><div class="margin-top margin-xsmall is-alternate text-align-center"><p class="text-size-small text-align-left">Large-format feature walls for lobbies and public environments</p></div></div></div></div></div></div><div class="fs-slider-navigation-wrapper"><div class="button-group"><a class="button is-outline is-icon w-inline-block" data-w-id="fbe79bcc-217f-7854-651b-72fda3c71786" data-wf--outline-button--variant="base" href="#"><div class="button-text">Learn More</div><div class="icon-square-wrapper-xxsmal"><div class="icon-1x1-xxsmall-arrow w-embed"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.9993 10V4H5.99935M4.16602 11.8333L11.3327 4.66667" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div><div class="icon-1x1-xxsmall-arrow absolute w-embed"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.9993 10V4H5.99935M4.16602 11.8333L11.3327 4.66667" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div></div></a></div><div class="fs-slider-1_navigation" fs-slider-element="navigation"><button class="fs-slider-1_button" data-w-id="40a7f49b-3965-3e8c-1fda-7c22d7b30a32" fs-slider-element="previous"><div class="icon-square-wrapper-xxsmal" style="background-color:rgba(255,255,255,0.2)"><div class="icon-1x1-xxsmall-arrow_left absolute_left w-embed"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.51741 3.42871L2.35013 8.00014L6.51741 12.5716M3.04468 8.00014H13.4629" stroke="currentColor" stroke-linecap="square" stroke-width="1.52381"></path>
+</svg></div><div class="icon-1x1-xxsmall-arrow_left w-embed" style="color:rgb(27,30,36);-webkit-transform:translate3d(0rem, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0rem, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0rem, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0rem, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.51741 3.42871L2.35013 8.00014L6.51741 12.5716M3.04468 8.00014H13.4629" stroke="currentColor" stroke-linecap="square" stroke-width="1.52381"></path>
+</svg></div></div></button><button class="fs-slider-1_button" data-w-id="40a7f49b-3965-3e8c-1fda-7c22d7b30a36" fs-slider-element="next"><div class="icon-square-wrapper-xxsmal" style="background-color:rgba(255,255,255,0.2)"><div class="icon-1x1-xxsmall-arrow_right w-embed" style="color:rgb(27,30,36);-webkit-transform:translate3d(0rem, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0rem, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0rem, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0rem, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M9.48259 3.42871L13.6499 8.00014L9.48259 12.5716M12.9553 8.00014H2.53711" stroke="currentColor" stroke-linecap="square" stroke-width="1.52381"></path>
+</svg></div><div class="icon-1x1-xxsmall-arrow_right absolute_right w-embed"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M9.48259 3.42871L13.6499 8.00014L9.48259 12.5716M12.9553 8.00014H2.53711" stroke="currentColor" stroke-linecap="square" stroke-width="1.52381"></path>
+</svg></div></div></button></div></div></div></div></div></div></div></section><section class="section_layout401 base"><div class="padding-global"><div class="container-large"><div class="padding-section-large margin-custom3"><div class="layout401_component"><div class="margin-bottom margin-large"><div class="text-align-center"><div class="max-width-medium align-center"><div class="margin-bottom margin-xsmall"><h2 class="heading-style-h2">Designed for High-End Environments</h2></div><p class="text-size-regular">Lumen is deployed across:</p></div></div></div><div class="layout401_grid-list w-dyn-list"><div class="layout401_row w-dyn-items" role="list"><div class="layout401_card w-dyn-item" role="listitem"><div class="layout401_card-content"><div class="layout401_card-content-top"><div class="margin-bottom margin-xsmall"><div class="layout401_item-icon-wrapper"><img alt="" class="icon-1x1-small" loading="lazy" src="/media/icon.svg"/></div></div><div class="margin-bottom margin-xxsmall"><h3 class="heading-style-h5">Art &amp; Museums</h3></div><p>Immersive installations that spark emotion and transform how audiences engage with art.</p></div></div></div><div class="layout401_card w-dyn-item" role="listitem"><div class="layout401_card-content"><div class="layout401_card-content-top"><div class="margin-bottom margin-xsmall"><div class="layout401_item-icon-wrapper"><img alt="" class="icon-1x1-small" loading="lazy" src="/media/icon.svg"/></div></div><div class="margin-bottom margin-xxsmall"><h3 class="heading-style-h5">Corporate</h3></div><p>Intelligent environments that empower collaboration, communication, and brand storytelling.</p></div></div></div><div class="layout401_card w-dyn-item" role="listitem"><div class="layout401_card-content"><div class="layout401_card-content-top"><div class="margin-bottom margin-xsmall"><div class="layout401_item-icon-wrapper"><img alt="" class="icon-1x1-small" loading="lazy" src="/media/icon.svg"/></div></div><div class="margin-bottom margin-xxsmall"><h3 class="heading-style-h5">Hospitality</h3></div><p>Signature experiences that surprise and delight, turning every guest stay into a lasting memory.</p></div></div></div><div class="layout401_card w-dyn-item" role="listitem"><div class="layout401_card-content"><div class="layout401_card-content-top"><div class="margin-bottom margin-xsmall"><div class="layout401_item-icon-wrapper"><img alt="" class="icon-1x1-small" loading="lazy" src="/media/icon.svg"/></div></div><div class="margin-bottom margin-xxsmall"><h3 class="heading-style-h5">Luxury Living</h3></div><p>Curated environments that blend digital art and home theater for discerning homeowners.</p></div></div></div><div class="layout401_card w-dyn-item" role="listitem"><div class="layout401_card-content"><div class="layout401_card-content-top"><div class="margin-bottom margin-xsmall"><div class="layout401_item-icon-wrapper"><img alt="" class="icon-1x1-small" loading="lazy" src="/media/icon.svg"/></div></div><div class="margin-bottom margin-xxsmall"><h3 class="heading-style-h5">Luxury Real Estate</h3></div><p>Immersive sales environments that bring visions to life and accelerate decision-making.</p></div></div></div><div class="layout401_card w-dyn-item" role="listitem"><div class="layout401_card-content"><div class="layout401_card-content-top"><div class="margin-bottom margin-xsmall"><div class="layout401_item-icon-wrapper"><img alt="" class="icon-1x1-small" loading="lazy" src="/media/icon.svg"/></div></div><div class="margin-bottom margin-xxsmall"><h3 class="heading-style-h5">Luxury Retail</h3></div><p>Elevated brand stages that fuse design and technology to captivate shoppers and deepen loyalty.</p></div></div></div></div></div><div class="margin-top margin-large"><div class="button-group align-center"><a class="button is-outline is-icon w-inline-block" data-w-id="fbe79bcc-217f-7854-651b-72fda3c71786" data-wf--outline-button--variant="base" href="#"><div class="button-text">Learn More</div><div class="icon-square-wrapper-xxsmal"><div class="icon-1x1-xxsmall-arrow w-embed"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.9993 10V4H5.99935M4.16602 11.8333L11.3327 4.66667" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div><div class="icon-1x1-xxsmall-arrow absolute w-embed"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.9993 10V4H5.99935M4.16602 11.8333L11.3327 4.66667" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div></div></a></div></div></div></div></div></div></section><section class="section_testimonial-case-study is-dark dark" fs-list-instance="quotes"><div class="padding-global"><div class="container-large"><div class="padding-section-large"><div class="testimonial-case-study_component"><div class="testimonial-case-study_slider w-slider" data-animation="slide" data-autoplay="false" data-autoplay-limit="0" data-delay="4000" data-disable-swipe="false" data-duration="800" data-easing="ease-in-out-quart" data-hide-arrows="false" data-infinite="true" data-nav-spacing="4" fs-list-element="slider"><div class="testimonial-case-study_mask w-slider-mask"><div class="testimonial-case-study_slide w-slide"><div class="w-dyn-list"><div class="w-dyn-items" fs-list-element="list" role="list"><div class="w-dyn-item" role="listitem"><div class="testimonial-case-study_content"><div class="margin-bottom margin-medium"><div class="testimonial-case-study_logo-wrapper"><img alt="" class="testimonial-case-study_logo" loading="lazy" src="/media/logos/cedar-white.svg"/></div></div><div class="margin-bottom margin-large"><h3 class="heading-style-h4 text-color-white">“We added two Azura Grid displays to our real estate sales gallery, and they have been absolutely amazing to work with. The LED display is incredibly bright yet easily adjustable, and its modern design, ease of use, and impressive picture quality have been a game changer for us.”</h3></div><div class="testimonial-case-study-testimonial"><div class="text-align-left"><div class="text-weight-semibold text-color-white"> Sam Hale, Director of Sales</div><div class="text-color-grey">Sage Residences / Cedar Waterway</div></div></div></div></div><div class="w-dyn-item" role="listitem"><div class="testimonial-case-study_content"><div class="margin-bottom margin-medium"><div class="testimonial-case-study_logo-wrapper"><img alt="" class="testimonial-case-study_logo" loading="lazy" src="/media/logos/lakeshore-white.svg"/></div></div><div class="margin-bottom margin-large"><h3 class="heading-style-h4 text-color-white">“The Azura Grid team was a joy to work with. They were nimble, helping us problem-solve and deliver an incredible art installation for our audiences. The use of this advanced technology has contributed to the museum’s ability to attract a diverse audience, foster community engagement, and promote cross-cultural understanding.”</h3></div><div class="testimonial-case-study-testimonial"><div class="text-align-left"><div class="text-weight-semibold text-color-white">Jordan Reeve, Director &amp; CEO</div><div class="text-color-grey">Lakeshore Museum of Art</div></div></div></div></div><div class="w-dyn-item" role="listitem"><div class="testimonial-case-study_content"><div class="margin-bottom margin-medium"><div class="testimonial-case-study_logo-wrapper"><img alt="" class="testimonial-case-study_logo" loading="lazy" src="/media/logos/valtorra-white.svg"/></div></div><div class="margin-bottom margin-large"><h3 class="heading-style-h4 text-color-white">“The Lumen is a showstopper. The visuals are breathtaking, and the hands-on customer service made the experience even more exceptional.”</h3></div><div class="testimonial-case-study-testimonial"><div class="testimonial-case-study-testimonial_client-image-wrapper"><img alt="" class="case-study_client-image" loading="lazy" src="/media/img/land-1.webp"/></div><div class="text-align-left"><div class="text-weight-semibold text-color-white">Riley Chen, CMO</div><div class="text-color-grey">Coastal Meridian Group / Valtorra</div></div></div></div></div><div class="w-dyn-item" role="listitem"><div class="testimonial-case-study_content"><div class="margin-bottom margin-medium"><div class="testimonial-case-study_logo-wrapper"><img alt="" class="testimonial-case-study_logo" loading="lazy" src="/media/logos/valtorra-white.svg"/></div></div><div class="margin-bottom margin-large"><h3 class="heading-style-h4 text-color-white">“The Lumen was a game-changer for our sales center. The quality of the product, installation, and service exceeded our expectations.”</h3></div><div class="testimonial-case-study-testimonial"><div class="text-align-left"><div class="text-weight-semibold text-color-white">Marcus Ellery, Founder &amp; CEO</div><div class="text-color-grey">Coastal Meridian Group / Valtorra</div></div></div></div></div><div class="w-dyn-item" role="listitem"><div class="testimonial-case-study_content"><div class="margin-bottom margin-medium"><div class="testimonial-case-study_logo-wrapper"><img alt="" class="testimonial-case-study_logo" loading="lazy" src="/media/logos/cedar-white.svg"/></div></div><div class="margin-bottom margin-large"><h3 class="heading-style-h4 text-color-white">“The response from potential buyers has been incredible. The Lumen display and Vivora display with the VR walkthrough system have allowed them to truly experience the space before it’s even built. Buyers can visualize custom interiors and explore floor plans in ways that wouldn’t be possible otherwise. This has significantly accelerated our sales process, as buyers feel more confident, engaged, and able to make decisions faster and with more clarity.”</h3></div><div class="testimonial-case-study-testimonial"><div class="text-align-left"><div class="text-weight-semibold text-color-white">Sam Hale, Director of Sales</div><div class="text-color-grey">Sage Residences / Cedar Waterway</div></div></div></div></div></div></div></div></div><div class="slider-arrow is-centre-previous hide-mobile-landscape square w-slider-arrow-left" data-w-id="0fdb84c3-f78a-5050-d2d7-73c4982885ff"><div class="icon-square-wrapper-xxsmal is-white"><div class="icon-1x1-xxsmall-arrow_left absolute_left w-embed"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.51741 3.42871L2.35013 8.00014L6.51741 12.5716M3.04468 8.00014H13.4629" stroke="currentColor" stroke-linecap="square" stroke-width="1.52381"></path>
+</svg></div><div class="icon-1x1-xxsmall-arrow_left w-embed" data-w-id="0fdb84c3-f78a-5050-d2d7-73c498288602"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.51741 3.42871L2.35013 8.00014L6.51741 12.5716M3.04468 8.00014H13.4629" stroke="currentColor" stroke-linecap="square" stroke-width="1.52381"></path>
+</svg></div></div></div><div class="slider-arrow is-centre-next square w-slider-arrow-right" data-w-id="0fdb84c3-f78a-5050-d2d7-73c498288603"><div class="icon-square-wrapper-xxsmal is-white"><div class="icon-1x1-xxsmall-arrow_right w-embed" data-w-id="0fdb84c3-f78a-5050-d2d7-73c498288605"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M9.48259 3.42871L13.6499 8.00014L9.48259 12.5716M12.9553 8.00014H2.53711" stroke="currentColor" stroke-linecap="square" stroke-width="1.52381"></path>
+</svg></div><div class="icon-1x1-xxsmall-arrow_right absolute_right w-embed"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M9.48259 3.42871L13.6499 8.00014L9.48259 12.5716M12.9553 8.00014H2.53711" stroke="currentColor" stroke-linecap="square" stroke-width="1.52381"></path>
+</svg></div></div></div><div class="testimonial7_slide-nav is-white w-slider-nav w-round"></div></div></div></div></div></div></section><section class="section_faq base"><div class="padding-global"><div class="container-large"><div class="padding-section-large"><div class="faq_component"><div class="w-layout-grid faq_content"><div class="faq_content-left"><h2 class="heading-style-h2">Frequently Asked Questions</h2></div><div class="faq_list w-dyn-list"><div class="faq_list-grid w-dyn-items" role="list"><div class="faq_accordion w-dyn-item" role="listitem"><div class="faq_question" data-w-id="0fdb84c3-f78a-5050-d2d7-73c498288630"><div class="heading-style-h5 button-text">Can the system be serviced or upgraded over time?</div><div class="plus-icon"><div class="icon-square-wrapper-xxsmal" style="background-color:rgba(27,30,36,0.15)"><div class="icon-embed-xxsmall w-embed" style="-webkit-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);transform-style:preserve-3d;color:rgb(27,30,36)"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.00033 2.66663V7.99996M8.00033 7.99996V13.3333M8.00033 7.99996H2.66699M8.00033 7.99996H13.3337" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div></div></div></div><div class="faq_answer" style="width:100%;height:0px"><div class="margin-bottom margin-small"><div class="max-width-large"><div class="w-richtext"><p>Yes. Lumen is designed for long-term use, with serviceable components and ongoing support to maintain performance over time.</p></div></div></div></div></div><div class="faq_accordion w-dyn-item" role="listitem"><div class="faq_question" data-w-id="0fdb84c3-f78a-5050-d2d7-73c498288630"><div class="heading-style-h5 button-text">Do you support content as well as hardware?</div><div class="plus-icon"><div class="icon-square-wrapper-xxsmal" style="background-color:rgba(27,30,36,0.15)"><div class="icon-embed-xxsmall w-embed" style="-webkit-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);transform-style:preserve-3d;color:rgb(27,30,36)"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.00033 2.66663V7.99996M8.00033 7.99996V13.3333M8.00033 7.99996H2.66699M8.00033 7.99996H13.3337" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div></div></div></div><div class="faq_answer" style="width:100%;height:0px"><div class="margin-bottom margin-small"><div class="max-width-large"><div class="w-richtext"><p>Yes. We provide curated content options and guidance for custom content workflows to ensure the display performs as intended.</p></div></div></div></div></div><div class="faq_accordion w-dyn-item" role="listitem"><div class="faq_question" data-w-id="0fdb84c3-f78a-5050-d2d7-73c498288630"><div class="heading-style-h5 button-text">What happens if a component fails?</div><div class="plus-icon"><div class="icon-square-wrapper-xxsmal" style="background-color:rgba(27,30,36,0.15)"><div class="icon-embed-xxsmall w-embed" style="-webkit-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);transform-style:preserve-3d;color:rgb(27,30,36)"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.00033 2.66663V7.99996M8.00033 7.99996V13.3333M8.00033 7.99996H2.66699M8.00033 7.99996H13.3337" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div></div></div></div><div class="faq_answer" style="width:100%;height:0px"><div class="margin-bottom margin-small"><div class="max-width-large"><div class="w-richtext"><p>Lumen includes spare components, and individual modules can be replaced without disassembling the entire wall.</p></div></div></div></div></div><div class="faq_accordion w-dyn-item" role="listitem"><div class="faq_question" data-w-id="0fdb84c3-f78a-5050-d2d7-73c498288630"><div class="heading-style-h5 button-text">Can Lumen be custom sized or curved?</div><div class="plus-icon"><div class="icon-square-wrapper-xxsmal" style="background-color:rgba(27,30,36,0.15)"><div class="icon-embed-xxsmall w-embed" style="-webkit-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);transform-style:preserve-3d;color:rgb(27,30,36)"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.00033 2.66663V7.99996M8.00033 7.99996V13.3333M8.00033 7.99996H2.66699M8.00033 7.99996H13.3337" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div></div></div></div><div class="faq_answer" style="width:100%;height:0px"><div class="margin-bottom margin-small"><div class="max-width-large"><div class="w-richtext"><p>Yes. Lumen supports fully custom dimensions, curved walls, and non-standard formats to match the architecture of the space.</p></div></div></div></div></div><div class="faq_accordion w-dyn-item" role="listitem"><div class="faq_question" data-w-id="0fdb84c3-f78a-5050-d2d7-73c498288630"><div class="heading-style-h5 button-text">Where are Lumen LED systems typically used?</div><div class="plus-icon"><div class="icon-square-wrapper-xxsmal" style="background-color:rgba(27,30,36,0.15)"><div class="icon-embed-xxsmall w-embed" style="-webkit-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);transform-style:preserve-3d;color:rgb(27,30,36)"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.00033 2.66663V7.99996M8.00033 7.99996V13.3333M8.00033 7.99996H2.66699M8.00033 7.99996H13.3337" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div></div></div></div><div class="faq_answer" style="width:100%;height:0px"><div class="margin-bottom margin-small"><div class="max-width-large"><div class="w-richtext"><p>Lumen is used in retail environments, corporate spaces, galleries, real estate sales centers, and other locations where visual impact and integration matter.</p></div></div></div></div></div><div class="faq_accordion w-dyn-item" role="listitem"><div class="faq_question" data-w-id="0fdb84c3-f78a-5050-d2d7-73c498288630"><div class="heading-style-h5 button-text">Is Lumen suitable for close-view environments?</div><div class="plus-icon"><div class="icon-square-wrapper-xxsmal" style="background-color:rgba(27,30,36,0.15)"><div class="icon-embed-xxsmall w-embed" style="-webkit-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);transform-style:preserve-3d;color:rgb(27,30,36)"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.00033 2.66663V7.99996M8.00033 7.99996V13.3333M8.00033 7.99996H2.66699M8.00033 7.99996H13.3337" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div></div></div></div><div class="faq_answer" style="width:100%;height:0px"><div class="margin-bottom margin-small"><div class="max-width-large"><div class="w-richtext"><p>Yes. With fine-pitch LED technology (as low as 0.7mm), Lumen is designed for near-field viewing with no visible pixels or seams.</p></div></div></div></div></div><div class="faq_accordion w-dyn-item" role="listitem"><div class="faq_question" data-w-id="0fdb84c3-f78a-5050-d2d7-73c498288630"><div class="heading-style-h5 button-text">Is Lumen better than LCD video walls?</div><div class="plus-icon"><div class="icon-square-wrapper-xxsmal" style="background-color:rgba(27,30,36,0.15)"><div class="icon-embed-xxsmall w-embed" style="-webkit-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);transform-style:preserve-3d;color:rgb(27,30,36)"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.00033 2.66663V7.99996M8.00033 7.99996V13.3333M8.00033 7.99996H2.66699M8.00033 7.99996H13.3337" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div></div></div></div><div class="faq_answer" style="width:100%;height:0px"><div class="margin-bottom margin-small"><div class="max-width-large"><div class="w-richtext"><p>Yes. Lumen delivers a fully seamless image with no bezels, along with superior brightness, contrast, and viewing angles compared to LCD video walls.</p></div></div></div></div></div><div class="faq_accordion w-dyn-item" role="listitem"><div class="faq_question" data-w-id="0fdb84c3-f78a-5050-d2d7-73c498288630"><div class="heading-style-h5 button-text">How is Lumen different from traditional LED video walls?</div><div class="plus-icon"><div class="icon-square-wrapper-xxsmal" style="background-color:rgba(27,30,36,0.15)"><div class="icon-embed-xxsmall w-embed" style="-webkit-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);transform-style:preserve-3d;color:rgb(27,30,36)"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.00033 2.66663V7.99996M8.00033 7.99996V13.3333M8.00033 7.99996H2.66699M8.00033 7.99996H13.3337" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div></div></div></div><div class="faq_answer" style="width:100%;height:0px"><div class="margin-bottom margin-small"><div class="max-width-large"><div class="w-richtext"><p>Traditional LED walls are assembled from individual panels. Lumen is engineered as a complete system, ensuring consistency, seamless integration, and long-term reliability.</p></div></div></div></div></div><div class="faq_accordion w-dyn-item" role="listitem"><div class="faq_question" data-w-id="0fdb84c3-f78a-5050-d2d7-73c498288630"><div class="heading-style-h5 button-text">Do you install LED video walls nationwide or globally?</div><div class="plus-icon"><div class="icon-square-wrapper-xxsmal" style="background-color:rgba(27,30,36,0.15)"><div class="icon-embed-xxsmall w-embed" style="-webkit-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);transform-style:preserve-3d;color:rgb(27,30,36)"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.00033 2.66663V7.99996M8.00033 7.99996V13.3333M8.00033 7.99996H2.66699M8.00033 7.99996H13.3337" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div></div></div></div><div class="faq_answer" style="width:100%;height:0px"><div class="margin-bottom margin-small"><div class="max-width-large"><div class="w-richtext"><p>Yes. Azura Grid deploys Lumen worldwide through certified installation teams.</p></div></div></div></div></div><div class="faq_accordion w-dyn-item" role="listitem"><div class="faq_question" data-w-id="0fdb84c3-f78a-5050-d2d7-73c498288630"><div class="heading-style-h5 button-text">How long does installation take?</div><div class="plus-icon"><div class="icon-square-wrapper-xxsmal" style="background-color:rgba(27,30,36,0.15)"><div class="icon-embed-xxsmall w-embed" style="-webkit-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);transform-style:preserve-3d;color:rgb(27,30,36)"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.00033 2.66663V7.99996M8.00033 7.99996V13.3333M8.00033 7.99996H2.66699M8.00033 7.99996H13.3337" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div></div></div></div><div class="faq_answer" style="width:100%;height:0px"><div class="margin-bottom margin-small"><div class="max-width-large"><div class="w-richtext"><p>Timelines vary by project scope, but most installations are completed within a few days to a few weeks, including calibration and testing.</p></div></div></div></div></div><div class="faq_accordion w-dyn-item" role="listitem"><div class="faq_question" data-w-id="0fdb84c3-f78a-5050-d2d7-73c498288630"><div class="heading-style-h5 button-text">What is included in a Lumen LED video wall installation?</div><div class="plus-icon"><div class="icon-square-wrapper-xxsmal" style="background-color:rgba(27,30,36,0.15)"><div class="icon-embed-xxsmall w-embed" style="-webkit-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);transform-style:preserve-3d;color:rgb(27,30,36)"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.00033 2.66663V7.99996M8.00033 7.99996V13.3333M8.00033 7.99996H2.66699M8.00033 7.99996H13.3337" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div></div></div></div><div class="faq_answer" style="width:100%;height:0px"><div class="margin-bottom margin-small"><div class="max-width-large"><div class="w-richtext"><p>Lumen includes LED modules, mounting structure, processing, control systems, spare components, and full installation support.</p></div></div></div></div></div><div class="faq_accordion w-dyn-item" role="listitem"><div class="faq_question" data-w-id="0fdb84c3-f78a-5050-d2d7-73c498288630"><div class="heading-style-h5 button-text">How much does a fine-pitch LED video wall cost?</div><div class="plus-icon"><div class="icon-square-wrapper-xxsmal" style="background-color:rgba(27,30,36,0.15)"><div class="icon-embed-xxsmall w-embed" style="-webkit-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);transform-style:preserve-3d;color:rgb(27,30,36)"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.00033 2.66663V7.99996M8.00033 7.99996V13.3333M8.00033 7.99996H2.66699M8.00033 7.99996H13.3337" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div></div></div></div><div class="faq_answer" style="width:100%;height:0px"><div class="margin-bottom margin-small"><div class="max-width-large"><div class="w-richtext"><p>Pricing varies based on size, resolution, and installation requirements. Lumen is delivered as a complete system, so costs reflect both the display and its integration. Contact us for a tailored estimate.</p></div></div></div></div></div><div class="faq_accordion w-dyn-item" role="listitem"><div class="faq_question" data-w-id="0fdb84c3-f78a-5050-d2d7-73c498288630"><div class="heading-style-h5 button-text">What differentiates Lumen from other fine-pitch LED systems?</div><div class="plus-icon"><div class="icon-square-wrapper-xxsmal" style="background-color:rgba(27,30,36,0.15)"><div class="icon-embed-xxsmall w-embed" style="-webkit-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(null) rotateY(0) rotateZ(0deg) skew(0, 0);transform-style:preserve-3d;color:rgb(27,30,36)"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.00033 2.66663V7.99996M8.00033 7.99996V13.3333M8.00033 7.99996H2.66699M8.00033 7.99996H13.3337" stroke="currentColor" stroke-linecap="square" stroke-width="1.33333"></path>
+</svg></div></div></div></div><div class="faq_answer" style="width:100%;height:0px"><div class="margin-bottom margin-small"><div class="max-width-large"><div class="w-richtext"><p>Lumen is a fully engineered LED system—not a collection of panels—ensuring seamless visuals, consistent color, and reliable performance across the entire display.</p></div></div></div></div></div></div></div></div></div></div></div></div></section><section class="section_cta27 text-color-white dark" id="Request-Form"><div class="padding-global"><div class="container-xsmall"><div class="padding-section-large"><div class="cta27_component"><div class="margin-bottom margin-large"><div class="text-align-center"><div class="margin-bottom margin-xsmall"><h2 class="heading-style-h2">Plan Your LED Wall Installation</h2></div><p class="text-size-medium">Get expert guidance on configuration, installation, and performance—tailored to your space and use case.</p></div></div><div class="request_form-wrapper big"><div class="margin-bottom margin-medium"><div class="form-block w-form"><form action="/forms/demo" class="form-wrap" data-name="Product Landings" data-sf-form="" data-wf-element-id="e0b2eeed-7a84-3da2-566a-ccdcd38019f6" data-wf-page-id="6a1d719c8d055b96bad2702c" id="wf-form-Product-Landings-2" method="post" name="wf-form-Product-Landings-2"><input class="input-field w-input" data-name="first_name" id="first_name" maxlength="256" name="first_name" placeholder="First Name" type="text"/><input class="input-field w-input" data-name="last_name" id="last_name" maxlength="256" name="last_name" placeholder="Last Name" type="text"/><input class="input-field w-node-e0b2eeed-7a84-3da2-566a-ccdcd38019f9-bad2702c w-input" data-name="email" id="email" maxlength="256" name="email" placeholder="Email*" required="" type="email"/><input class="input-field w-node-e0b2eeed-7a84-3da2-566a-ccdcd38019fa-bad2702c w-input" data-name="company" id="company" maxlength="256" name="company" placeholder="Company Name" type="text"/><input class="input-field w-node-e0b2eeed-7a84-3da2-566a-ccdcd38019fb-bad2702c w-input" data-input="phone-only" data-name="phone" id="phone" maxlength="10" name="phone" placeholder="Phone Number*" required="" type="tel"/><div data-select="wrapper"><div class="select-dropdown w-dropdown" data-delay="0" data-hover="false" data-select="dropdown"><div class="select-toggle is-input w-dropdown-toggle" data-select="toggle"><div data-select="label">Project Type</div><svg class="select-icon" fill="none" viewbox="0 0 19 20" width="100%" xmlns="http://www.w3.org/2000/svg"><path clip-rule="evenodd" d="M4.64805 7.11534C4.90274 6.84502 5.31567 6.84502 5.57036 7.11534L9.45704 11.2412L13.3437 7.11534C13.5984 6.84502 14.0113 6.84501 14.266 7.11534C14.5207 7.38571 14.5207 7.82408 14.266 8.09445L9.91821 12.7099C9.66352 12.9802 9.25056 12.9802 8.99586 12.7099L4.64805 8.09445C4.39336 7.82408 4.39336 7.38571 4.64805 7.11534Z" fill="currentColor" fill-rule="evenodd"></path></svg></div><nav class="select-navigation w-dropdown-list"><div class="select_links-wrap"><a class="select-link w-dropdown-link" data-select="option" href="#">Commercial Space</a><a class="select-link w-dropdown-link" data-select="option" href="#">Residential Installation</a><a class="select-link w-dropdown-link" data-select="option" href="#">Art Gallery / Exhibition</a><a class="select-link w-dropdown-link" data-select="option" href="#">Event / Pop-Up</a><a class="select-link w-dropdown-link" data-select="option" href="#">Other</a></div></nav></div><input class="display-none w-input" data-name="00Nan00000NkNcJ" data-select="input" id="00Nan00000NkNcJ" maxlength="256" name="00Nan00000NkNcJ" placeholder="Project Type" required="" type="text"/></div><textarea class="input-field text-area w-node-e0b2eeed-7a84-3da2-566a-ccdcd3801a10-bad2702c w-input" data-name="description" id="description" maxlength="5000" name="description" placeholder="Additional Notes"></textarea><input class="submit-button w-button" data-wait="Please wait..." id="w-node-e0b2eeed-7a84-3da2-566a-ccdcd3801a1a-bad2702c" type="submit" value="Request Information"/></form><div class="form_success w-form-done"><div>Thanks for signing up!</div></div><div class="w-form-fail"><div>Oops! Something went wrong while submitting the form.</div></div></div><div class="w-embed w-script"></div></div><div class="divider-horizontal light"></div><div class="margin-top margin-medium"><div class="w-dyn-list"><div class="layout29_item-list big w-dyn-items" role="list"><div class="layout29_item w-dyn-item" role="listitem"><div class="layout29_item-icon-wrapper"><img alt="" class="icon-1x1-small" loading="lazy" src="/media/icon.svg"/></div><p class="text-size-medium button-text">Architectural-grade system, fully integrated</p></div><div class="layout29_item w-dyn-item" role="listitem"><div class="layout29_item-icon-wrapper"><img alt="" class="icon-1x1-small" loading="lazy" src="/media/icon.svg"/></div><p class="text-size-medium button-text">Curated world-class content</p></div><div class="layout29_item w-dyn-item" role="listitem"><div class="layout29_item-icon-wrapper"><img alt="" class="icon-1x1-small" loading="lazy" src="/media/icon.svg"/></div><p class="text-size-medium button-text">5-year system warranty</p></div><div class="layout29_item w-dyn-item" role="listitem"><div class="layout29_item-icon-wrapper"><img alt="" class="icon-1x1-small" loading="lazy" src="/media/icon.svg"/></div><p class="text-size-medium button-text">Installed worldwide by certified experts</p></div></div></div></div></div></div></div></div></div><div class="cta27_background-image-wrapper"><div class="image-overlay-layer"></div><img alt="" class="cta27_background-image" loading="lazy" sizes="100vw" src="/media/img/land-0.webp" srcset="/media/img/land-0.webp 1920w"/></div></section><footer class="footer dark"><div class="padding-global"><div class="container-large"><div class="padding-vertical padding-large"><div class="padding-bottom padding-xxlarge"><div class="margin-bottom margin-xsmall"><div class="tag is-text is-alternate text-style-muted">Products</div></div><div class="w-layout-grid footer_top-wrapper_4-colomns"><div class="footer_link-column"><div class="footer_link-list"><a class="footer_link xlarge" href="/categories/indoor-led">Indoor LED</a><a class="footer_link" href="/products/lumen-all-in-one">Lumen All-in-One</a><a class="footer_link" href="/products/lumen-custom-series">Lumen Custom Series</a><a class="footer_link" href="/products/lumen-art-totem">Lumen Art Totem</a></div></div><div class="footer_link-column"><div class="footer_link-list"><a class="footer_link xlarge" href="/categories/outdoor-led">Outdoor LED</a><a class="footer_link" href="/products/terrix-all-in-one">Terrix All-In-One</a><a class="footer_link hide" href="#">Terrix Outdoor</a><a class="footer_link" href="/products/terrix-custom">Terrix Custom</a></div><div class="margin-top margin-small hide"><a class="footer_link" href="/products"><span class="text-style-link">All LED Products</span> →</a></div></div><div class="footer_link-column hide"><div class="footer_link-list"><a class="footer_link xlarge" href="/categories/large-format-lcd">Large Format LCD</a><a class="footer_link" href="#">Vivora 5K Ultrawide</a><a class="footer_link hide" href="/products/vivora-touch">Vivora Touch</a></div></div><div class="footer_link-column"><div class="footer_link-list"><a class="footer_link xlarge" href="/categories/speciality">Speciality</a><a class="footer_link" href="/products/gridline">Gridline</a><a class="footer_link hide" href="#">Instant LED</a></div><div class="margin-top margin-small"><a class="footer_link" href="/products"><span class="footer-underline-text">All Products</span> →</a></div></div></div></div><div class="padding-bottom padding-xxhuge"><div class="w-layout-grid footer_top-wrapper_4-colomns"><div class="footer_link-column"><div class="margin-bottom margin-xsmall"><div class="tag is-text is-alternate text-style-muted">Services</div></div><div class="footer_link-column"><div class="footer_link-list"><a class="footer_link large" href="/services/creative-services">Creative Services</a><a class="footer_link" href="/sub-services/world-class-content-services">Custom Content</a><a class="footer_link" href="/sub-services/digital-art-curation">Digital Art Curation</a><a class="footer_link" href="/sub-services/custom-software-applications">Custom Software Applications</a><a class="footer_link" href="/sub-services/your-brand-brought-to-life">Brand Experiences</a><a class="footer_link large" href="/sub-services/design-services">Design Services</a><a class="footer_link large" href="/sub-services/build-services">Build Services</a><a class="footer_link large" href="/sub-services/support-services">Support Services</a></div><div class="margin-top margin-small"><a class="footer_link" href="/services"><span class="footer-underline-text">All Services</span> →</a></div></div></div><div class="footer_link-column"><div class="margin-bottom margin-xsmall"><div class="tag is-text is-alternate text-style-muted">experiences</div></div><div class="footer_link-list"><a class="footer_link large" href="/experiences/art-museums">Art &amp; Museums</a><a class="footer_link large" href="/experiences/corporate">Corporate</a><a class="footer_link large" href="/experiences/hospitality">Hospitality</a><a class="footer_link large" href="/experiences/luxury-living">Luxury Living</a><a class="footer_link large" href="/experiences/luxury-real-estate">Luxury Real Estate</a><a class="footer_link large" href="/experiences/luxury-retail">Luxury Retail</a></div><div class="margin-top margin-small"><a class="footer_link" href="/experiences"><span class="footer-underline-text">All Experiences</span> →</a></div></div><div class="footer_link-column"><div class="margin-bottom margin-xsmall"><div class="tag is-text is-alternate text-style-muted">Solutions</div></div><div class="footer_link-list"><a aria-current="page" class="footer_link w--current" href="/product-landings/lumen-product">Lumen Product</a><a class="footer_link" href="/solution-landings/led-walls-for-real-estate">LED Walls for Real Estate</a><a class="footer_link" href="/solution-landings/luxury-retail-led-walls">Luxury Retail LED Walls</a><a class="footer_link" href="/solution-landings/corporate-led-solutions">Corporate LED Solutions</a><a class="footer_link" href="/solution-landings/led-wall-for-a-spatial-experience">LED Wall for a Spatial Experience</a><a class="footer_link" href="/solution-landings/led-solutions-for-luxury-hospitality">LED Solutions for Luxury Hospitality</a><a class="footer_link" href="/solution-landings/architectural-led-systems-for-museums">Architectural LED Systems for Museums</a><a class="footer_link" href="/solution-landings/led-systems-for-automotive">LED Systems for Automotive</a></div></div><div class="footer_link-2rows"><div class="footer_link-column"><div class="margin-bottom margin-xsmall"><div class="tag is-text is-alternate text-style-muted">Company</div></div><div class="footer_link-list"><a class="footer_link" href="/work">Work</a><a class="footer_link" href="/contact">Contact</a><a class="footer_link" href="/about">About</a></div></div><div class="footer_link-column"><div class="margin-bottom margin-xsmall"><div class="tag is-text is-alternate text-style-muted">Insights</div></div><div class="footer_link-list"><a class="footer_link" href="/events/lumen-cinema-private-demo">Events</a><a class="footer_link" href="/blog">Blog</a><a class="footer_link" href="/videos">Videos</a><a class="footer_link" href="/e-books-and-guides">E-books and Guides</a><a class="footer_link hide" href="/news">News</a></div><div class="margin-top margin-small"><a class="footer_link" href="/insights"><span class="footer-underline-text">All Insights</span> →</a></div></div></div></div></div><div class="divider-horizontal"></div><div class="padding-top padding-medium"><div class="footer_bottom-wrapper"><a class="navbar_logo-link w-nav-brand" href="/"><div class="logo_wrapper"><svg class="brand-logo" fill="none" viewBox="0 0 116 24" width="100%" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Azura Grid" xmlns="http://www.w3.org/2000/svg"><rect x="1.1" y="1.1" width="21.8" height="21.8" stroke="currentColor" stroke-width="2.2"/><path d="M12 1.1V22.9M1.1 12H22.9" stroke="currentColor" stroke-width="1.2"/><rect x="12" y="12" width="10.9" height="10.9" fill="currentColor"/><path d="M34 20L40 4L46 20M36.4 14H43.6M51 4H63L51 20H63M68 4V14A6 6 0 0 0 80 14V4M85 20V4H92A4.5 4.5 0 0 1 92 13H85M91.5 13L97 20M102 20L108 4L114 20M104.4 14H111.6" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter" stroke-linecap="butt"/></svg></div></a><div class="w-layout-grid footer_legal-list"><a class="footer_legal-link" href="/technical-pages/privacy-policy">Privacy</a><a class="footer_legal-link" href="/technical-pages/terms-of-use">Terms</a></div><div class="w-layout-grid footer_social-list"><a class="footer_social-link w-inline-block" href="#" target="_blank"><div class="icon-embed-xsmall w-embed"><svg fill="none" height="100%" viewbox="0 0 24 24" width="100%" xmlns="http://www.w3.org/2000/svg">
+<path d="M22 12.0611C22 6.50451 17.5229 2 12 2C6.47715 2 2 6.50451 2 12.0611C2 17.0828 5.65684 21.2452 10.4375 22V14.9694H7.89844V12.0611H10.4375V9.84452C10.4375 7.32296 11.9305 5.93012 14.2146 5.93012C15.3088 5.93012 16.4531 6.12663 16.4531 6.12663V8.60261H15.1922C13.95 8.60261 13.5625 9.37822 13.5625 10.1739V12.0611H16.3359L15.8926 14.9694H13.5625V22C18.3432 21.2452 22 17.083 22 12.0611Z" fill="CurrentColor"></path>
+</svg></div></a><a class="footer_social-link w-inline-block" href="#" target="_blank"><div class="icon-embed-xsmall w-embed"><svg fill="none" height="100%" viewbox="0 0 24 24" width="100%" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M16 3H8C5.23858 3 3 5.23858 3 8V16C3 18.7614 5.23858 21 8 21H16C18.7614 21 21 18.7614 21 16V8C21 5.23858 18.7614 3 16 3ZM19.25 16C19.2445 17.7926 17.7926 19.2445 16 19.25H8C6.20735 19.2445 4.75549 17.7926 4.75 16V8C4.75549 6.20735 6.20735 4.75549 8 4.75H16C17.7926 4.75549 19.2445 6.20735 19.25 8V16ZM16.75 8.25C17.3023 8.25 17.75 7.80228 17.75 7.25C17.75 6.69772 17.3023 6.25 16.75 6.25C16.1977 6.25 15.75 6.69772 15.75 7.25C15.75 7.80228 16.1977 8.25 16.75 8.25ZM12 7.5C9.51472 7.5 7.5 9.51472 7.5 12C7.5 14.4853 9.51472 16.5 12 16.5C14.4853 16.5 16.5 14.4853 16.5 12C16.5027 10.8057 16.0294 9.65957 15.1849 8.81508C14.3404 7.97059 13.1943 7.49734 12 7.5ZM9.25 12C9.25 13.5188 10.4812 14.75 12 14.75C13.5188 14.75 14.75 13.5188 14.75 12C14.75 10.4812 13.5188 9.25 12 9.25C10.4812 9.25 9.25 10.4812 9.25 12Z" fill="CurrentColor" fill-rule="evenodd"></path>
+</svg></div></a><a class="footer_social-link w-inline-block" href="#" target="_blank"><div class="icon-embed-xsmall w-embed"><svg fill="none" height="100%" viewbox="0 0 24 24" width="100%" xmlns="http://www.w3.org/2000/svg">
+<path d="M17.1761 4H19.9362L13.9061 10.7774L21 20H15.4456L11.0951 14.4066L6.11723 20H3.35544L9.80517 12.7508L3 4H8.69545L12.6279 9.11262L17.1761 4ZM16.2073 18.3754H17.7368L7.86441 5.53928H6.2232L16.2073 18.3754Z" fill="CurrentColor"></path>
+</svg></div></a><a class="footer_social-link w-inline-block" href="#" target="_blank"><div class="icon-embed-xsmall w-embed"><svg fill="none" height="100%" viewbox="0 0 24 24" width="100%" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M4.5 3C3.67157 3 3 3.67157 3 4.5V19.5C3 20.3284 3.67157 21 4.5 21H19.5C20.3284 21 21 20.3284 21 19.5V4.5C21 3.67157 20.3284 3 19.5 3H4.5ZM8.52076 7.00272C8.52639 7.95897 7.81061 8.54819 6.96123 8.54397C6.16107 8.53975 5.46357 7.90272 5.46779 7.00413C5.47201 6.15897 6.13998 5.47975 7.00764 5.49944C7.88795 5.51913 8.52639 6.1646 8.52076 7.00272ZM12.2797 9.76176H9.75971H9.7583V18.3216H12.4217V18.1219C12.4217 17.742 12.4214 17.362 12.4211 16.9819V16.9818V16.9816V16.9815V16.9812C12.4203 15.9674 12.4194 14.9532 12.4246 13.9397C12.426 13.6936 12.4372 13.4377 12.5005 13.2028C12.7381 12.3253 13.5271 11.7586 14.4074 11.8979C14.9727 11.9864 15.3467 12.3141 15.5042 12.8471C15.6013 13.1803 15.6449 13.5389 15.6491 13.8863C15.6605 14.9339 15.6589 15.9815 15.6573 17.0292V17.0294C15.6567 17.3992 15.6561 17.769 15.6561 18.1388V18.3202H18.328V18.1149C18.328 17.6629 18.3278 17.211 18.3275 16.7591V16.759V16.7588C18.327 15.6293 18.3264 14.5001 18.3294 13.3702C18.3308 12.8597 18.276 12.3563 18.1508 11.8627C17.9638 11.1286 17.5771 10.5211 16.9485 10.0824C16.5027 9.77019 16.0133 9.5691 15.4663 9.5466C15.404 9.54401 15.3412 9.54062 15.2781 9.53721L15.2781 9.53721L15.2781 9.53721C14.9984 9.52209 14.7141 9.50673 14.4467 9.56066C13.6817 9.71394 13.0096 10.0641 12.5019 10.6814C12.4429 10.7522 12.3852 10.8241 12.2991 10.9314L12.2991 10.9315L12.2797 10.9557V9.76176ZM5.68164 18.3244H8.33242V9.76733H5.68164V18.3244Z" fill="CurrentColor" fill-rule="evenodd"></path>
+</svg></div></a><a class="footer_social-link w-inline-block" href="#" target="_blank"><div class="icon-embed-xsmall w-embed"><svg fill="none" height="100%" viewbox="0 0 24 24" width="100%" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M20.5686 4.77345C21.5163 5.02692 22.2555 5.76903 22.5118 6.71673C23.1821 9.42042 23.1385 14.5321 22.5259 17.278C22.2724 18.2257 21.5303 18.965 20.5826 19.2213C17.9071 19.8831 5.92356 19.8015 3.40294 19.2213C2.45524 18.9678 1.71595 18.2257 1.45966 17.278C0.827391 14.7011 0.871044 9.25144 1.44558 6.73081C1.69905 5.78311 2.44116 5.04382 3.38886 4.78753C6.96561 4.0412 19.2956 4.282 20.5686 4.77345ZM9.86682 8.70227L15.6122 11.9974L9.86682 15.2925V8.70227Z" fill="CurrentColor" fill-rule="evenodd"></path>
+</svg></div></a></div></div></div></div></div></div></footer><div class="modal-download-form"><div class="download-form lead"><div class="modal-download-form-close"><a class="close-icon pop-up w-inline-block" data-w-id="9e9d05d1-f699-233c-f305-88156f45f622" href="#"><div class="icon-square-wrapper-xxsmal is-white"><div class="icon-embed-xxsmall w-embed"><svg fill="none" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M12.7135 4.22876L8.94101 7.99927L12.2418 11.3L12.7135 11.7708L11.7701 12.7141L11.2994 12.2424L7.99863 8.94165L4.22812 12.7141L3.28574 11.7717L7.05624 7.99927L3.75644 4.70044L3.28574 4.22876L4.22812 3.28638L4.6998 3.75708L7.99863 7.05688L11.7711 3.28638L12.7135 4.22876Z" fill="currentColor"></path>
+</svg></div></div></a></div><div class="lightbox_form-wrap w-form"><form action="/forms/demo" data-name="Lead Magnet Form" data-wf-element-id="9e9d05d1-f699-233c-f305-88156f45f626" data-wf-page-id="6a1d719c8d055b96bad2702c" id="wf-form-Lead-Magnet-Form" method="post" name="wf-form-Lead-Magnet-Form"><p class="body-3 text-color-gradient text-align-center">Enter your information to access your guide</p><div class="lightbox_form-block"><input class="input-field w-input" data-name="last_name" id="last_name" maxlength="256" name="last_name" placeholder="Name" type="text"/><input class="input-field w-input" data-name="email" id="email" maxlength="256" name="email" placeholder="Email*" required="" type="email"/><input class="input-field w-input" data-input="phone-only" data-name="phone" id="phone" maxlength="10" name="phone" placeholder="Phone Number*" required="" type="tel"/><input class="submit-button w-button" data-wait="Please wait..." ga-action="click" ga-category="CTA" ga-label="Lead magnet: Submit" type="submit" value="Submit"/></div></form><div class="form_success w-form-done"><div class="success-block"><div class="icon-48x48"><img alt="Abstract gradient visual" src="/media/icon.svg"/></div><div><div class="margin-botton margin-8"><p>Thank you for your submission</p></div><p class="body-3 text-weight-300">Your file is ready to be downloaded</p></div><a class="button-2 w-inline-block" ga-action="click" ga-category="CTA" ga-label="Lead magnet: PDF Download" href="#"><div>Download PDF</div><svg class="button-icon" fill="none" viewbox="0 0 17 17" width="100%" xmlns="http://www.w3.org/2000/svg"><path d="M11.3336 8.50029C11.3342 8.40707 11.3163 8.31466 11.281 8.22836C11.2458 8.14206 11.1939 8.06356 11.1282 7.99738L6.87821 3.74738C6.74483 3.614 6.56393 3.53906 6.37529 3.53906C6.18666 3.53906 6.00576 3.614 5.87238 3.74738C5.739 3.88076 5.66406 4.06166 5.66406 4.25029C5.66406 4.43892 5.739 4.61983 5.87238 4.75321L9.62654 8.50029L5.87946 12.2474C5.76342 12.3829 5.70278 12.5572 5.70967 12.7355C5.71655 12.9137 5.79045 13.0828 5.9166 13.209C6.04275 13.3351 6.21186 13.409 6.39013 13.4159C6.5684 13.4228 6.74271 13.3622 6.87821 13.2461L11.1282 8.99613C11.2591 8.86419 11.3328 8.68612 11.3336 8.50029Z" fill="currentColor"></path></svg></a></div></div><div class="w-form-fail"><div>Oops! Something went wrong while submitting the form.</div></div></div></div><div class="w-embed w-script">
+<style>
+  .input-field {
+    transition: border ease-out 0.3s;
+    background-color: rgba(255, 255, 255, 0.1) !important;
+
+    &::placeholder {
+      color: rgba(255,255,255,0.8) !important;
+    }
+    
+  	&:hover, &:active, &:focus {
+      border: 1px solid #fff !important;
+    }
+  }
+</style></div></div></main></div>
+<style>
+  .sf-form {
+    .fields-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem 0.75rem;
+      @media (max-width: 40rem) {
+        grid-template-columns: 1fr;
+      }
+    }
+    .field--message {
+      margin: 2rem 0 0;
+    }
+    .field {
+      position: relative;
+      display: grid;
+      gap: 0.375rem;
+      &--full {
+        margin-top: 1rem;
+      }
+      &.is-invalid {
+        .input,
+        .textarea {
+          border-color: #f73636;
+          box-shadow: 0 0 0 0.1875rem rgba(176, 0, 32, 0.12);
+        }
+        .error-message {
+          display: block;
+        }
+      }
+    }
+    .label {
+      font-size: 0.75rem;
+      font-weight: 400;
+      margin: 0;
+    }
+    .input,
+    .textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.75rem;
+      border: 0.0625rem solid #ecf0f8;
+      border-radius: 0.25rem;
+      outline: none;
+      font-size: 1rem;
+      line-height: 1.2;
+      background: #ecf0f833;
+      transition:
+        border-color ease-out 0.3s,
+        color ease-out 0.3s;
+      &::placeholder {
+        color: #9fa6b4;
+      }
+      &:focus {
+        border-color: #9fa6b4;
+        box-shadow: 0 0 0 2px #ecf0f8;
+      }
+    }
+    .company {
+      grid-column: span 2;
+      @media (max-width: 40rem) {
+        grid-column: span 1;
+      }
+    }
+    .textarea {
+      min-height: 5rem;
+      resize: vertical;
+    }
+    .error-message {
+      display: none;
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      text-align: right;
+      font-size: 0.75rem;
+      line-height: 1.3;
+      color: #f73636;
+      transform: translate(0, calc(100% + 0.5rem));
+      padding: 0;
+      margin: 0;
+    }
+    .g-recaptcha {
+      margin-top: 0.25rem;
+      transform-origin: 0 0;
+      @media (max-width: 23.5rem) {
+        transform: scale(0.92);
+      }
+    }
+    .submit {
+      margin-top: 2rem;
+      width: 100%;
+      padding: 1rem;
+      border: 0;
+      border-radius: 0.5rem;
+      background: #1b1e24;
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background ease-out 0.3s;
+      &:hover {
+        background: #0229d5;
+      }
+      &:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+    }
+  }
+</style>

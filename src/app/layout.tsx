@@ -8,7 +8,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" data-wf-site="69272aa5c1734eeb3d97e49c" suppressHydrationWarning>
       <head>
-        <link rel="stylesheet" href="/vendor/bluesquarex.css" />
+        <link rel="stylesheet" href="/vendor/azuragrid.css" />
         <link rel="stylesheet" href="/concept.css" />
       </head>
       <body suppressHydrationWarning>{children}</body>
