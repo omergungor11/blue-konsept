@@ -219,8 +219,8 @@
     const status = done || createStatus(form);
     const guide = done?.querySelector('[ga-label="Lead magnet: PDF Download"]');
     if (guide) {
-      guide.href = '/assets/led-wall-guide.pdf';
-      guide.download = 'blue-square-x-led-wall-guide.pdf';
+      guide.removeAttribute('href');
+      guide.removeAttribute('download');
       const [heading, detail] = done.querySelectorAll('.success-block p');
       if (heading) heading.textContent = 'Your guide is ready';
       if (detail) detail.textContent = demoMessage;
