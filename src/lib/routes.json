@@ -1016,7 +1016,7 @@
   "/work/pacifica-hotels-sea-life": {
     "key": "work--pacifica-hotels-sea-life",
     "pageId": "6964f443f9e0ddb384c3f3f1",
-    "title": "Pacifica Bay Resort &amp; Convention Center (Sea Life) | Azura Grid",
+    "title": "Pacifica Bay Resort & Convention Center (Sea Life) | Azura Grid",
     "description": "Build Your Immersive Experiences",
     "scripts": [
       "/vendor/gsap.min.js",
@@ -1076,7 +1076,7 @@
   "/work/twelfth-main": {
     "key": "work--twelfth-main",
     "pageId": "6964f443f9e0ddb384c3f3f1",
-    "title": "Twelfth &amp; Main | Azura Grid",
+    "title": "Twelfth & Main | Azura Grid",
     "description": "Build Your Immersive Experiences",
     "scripts": [
       "/vendor/gsap.min.js",
