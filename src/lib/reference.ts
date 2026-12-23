@@ -24,5 +24,10 @@ export function referenceRoute(segments: string[] = []) {
 }
 
 export const referenceMarkup = cache(async (key: string) => {
-  return readFile(path.join(process.cwd(), "src/reference", key + ".html"), "utf8");
+  const html = await readFile(path.join(process.cwd(), "src/reference", key + ".html"), "utf8");
+  // The footer lives in every reference page; add the studio credit once, here.
+  return html.replace(
+    '<a class="footer_legal-link" href="/technical-pages/terms-of-use">Terms</a>',
+    (terms) => `${terms}<span class="footer_legal-link">Concept by <a href="https://www.pitonstudios.com/en" target="_blank" rel="noopener">Piton</a></span>`,
+  );
 });
